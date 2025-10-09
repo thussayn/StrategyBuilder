@@ -1,3 +1,5 @@
+# settings/user_settings.py
+
 from data.db import get_conn
 
 def get_user_pref_lang(user) -> str | None:

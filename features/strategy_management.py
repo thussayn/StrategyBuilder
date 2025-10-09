@@ -1,4 +1,4 @@
-# features/strategy_management.py - النسخة المخفضة بعد التقسيم
+# features/strategy_management.py - النسخة المخفضة بعد التقسيم (محسّنة ومصححة)
 import streamlit as st
 from core.i18n import get_text
 from users.auth_service import get_current_user
@@ -23,11 +23,30 @@ from features.strategy_ui import (
 )
 
 def render():
-    """وظيفة العرض الرئيسية - النسخة المخفضة"""
-    st.title(get_text("strategy_management"))
+    """وظيفة العرض الرئيسية - النسخة المخفضة (محسّنة بصريًا)"""
+    lang = st.session_state.get("lang", "en")
+    is_rtl = lang == "ar"
+    text_align = "right" if is_rtl else "left"
+    
+    # بطاقة العنوان المحسّنة
+    st.markdown(
+        f"""
+        <div style="
+            background: var(--panel);
+            padding: 1.25rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid var(--muted);
+            margin-bottom: 1.5rem;
+            text-align: {text_align};
+        ">
+            <h3 style="color: var(--text); margin: 0; font-weight: 600;">{get_text('strategy_management')}</h3>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
     
     # تطبيق أنماط الـ Dialogs
-    lang = st.session_state.get("lang", "ar")
     apply_dialog_styles(lang)
     
     # التحقق من تسجيل الدخول
@@ -45,10 +64,10 @@ def render():
     if st.session_state.strategy_builder_step == 0:
         render_strategy_list(username)
     else:
-        render_strategy_builder(username)
+        render_strategy_builder(username, lang)  # ✅ تمرير lang إلى الدالة
 
-def render_strategy_builder(username):
-    """عرض منشئ الاستراتيجية"""
+def render_strategy_builder(username, lang):  # ✅ إضافة معامل lang
+    """عرض منشئ الاستراتيجية (بدون تغيير في المنطق)"""
     # شريط التقدم
     steps = get_strategy_builder_steps()
     step = st.session_state.strategy_builder_step - 1
@@ -69,10 +88,13 @@ def render_strategy_builder(username):
     
     st.markdown("---")
     
-    # الحصول على البيانات الحالية
-    data = st.session_state.current_strategy_data
-    
-    # عرض الخطوة المناسبة
+    # ✅ إصلاح: التأكد من أن بيانات العرض تُستخدم في المعاينة
+    if st.session_state.strategy_builder_step == 5 and "view_strategy" in st.session_state:
+        data = st.session_state.view_strategy
+    else:
+        data = st.session_state.current_strategy_data    
+        
+    # عرض الخطوة المناسبة (بدون أي تغيير)
     if st.session_state.strategy_builder_step == 1:
         render_step_vision(username, data)
     
@@ -90,6 +112,12 @@ def render_strategy_builder(username):
     
     # زر العودة للقائمة الرئيسية
     st.markdown("---")
-    if st.button("← " + get_text("back_to_strategy_list"), use_container_width=True):
+    # ✅ الآن lang متوفر كمعامل
+    if lang == "ar":
+        back_text = "← " + get_text("back_to_strategy_list")
+    else:
+        back_text = get_text("back_to_strategy_list") + " ←"
+    
+    if st.button(back_text, use_container_width=True):
         reset_strategy_session()
         st.rerun()

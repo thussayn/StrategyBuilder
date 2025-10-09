@@ -1,4 +1,3 @@
-# users/auth_service.py
 import secrets
 import streamlit as st
 from data.db import get_conn
@@ -42,11 +41,16 @@ def login(username: str, password: str, remember: bool, cookies=None):
     }
     st.session_state.pop("explicitly_logged_out", None)
 
+    # ✅ استخدام st.query_params بدلاً من الكوكيز
+    st.query_params["user"] = username
+    st.query_params["auth"] = "true"
+    
+    # نحتفظ على الكوكيز للغة والثيم فقط (اختياري)
     if cookies is not None:
-        cookies["auth_user"] = username
         cookies["lang"] = prefs["preferred_lang"]
         cookies["theme"] = prefs["preferred_theme"]
         cookies.save()
+        
     return True, "ok"
 
 def is_authenticated() -> bool:
@@ -55,51 +59,21 @@ def is_authenticated() -> bool:
 def get_current_user():
     return st.session_state.get(SESSION_KEY)
 
-def logout(cookies=None):
-    st.session_state.pop(SESSION_KEY, None)
-    st.session_state.pop("lang", None)
-    st.session_state.pop("theme", None)
-    st.session_state.pop("last_username", None)  # ← إضافة جديدة
+def logout(cookies):
+
+    print("🚀 بدء عملية الخروج...")
+    
+    # مسح كل شيء
+    st.query_params.clear()
+    for key in list(st.session_state.keys()):
+        del st.session_state[key]
+    
     st.session_state["explicitly_logged_out"] = True
-    if cookies is not None:
-        for key in ["auth_user", "lang", "theme"]:
-            cookies[key] = ""
-        cookies.save()
+    with open("templates/logout_redirect.html", "r", encoding="utf-8") as f:
+        html_content = f.read()
+        st.markdown(html_content, unsafe_allow_html=True)
+    st.stop()
 
-def restore_session_from_cookie(cookies):
-    if st.session_state.get("explicitly_logged_out"):
-        return False
-    if SESSION_KEY in st.session_state:
-        return True
-    username = cookies.get("auth_user")
-    if not username:
-        return False
-    conn = get_conn()
-    cur = conn.cursor()
-    cur.execute("SELECT username, role FROM users WHERE username = ?", (username,))
-    row = cur.fetchone()
-    if row:
-        prefs = load_user_preferences(username)
-        st.session_state[SESSION_KEY] = {
-            "username": row[0],
-            "role": row[1],
-            "preferred_lang": prefs["preferred_lang"],
-            "preferred_theme": prefs["preferred_theme"]
-        }
-        st.session_state.pop("explicitly_logged_out", None)
-        cookies["lang"] = prefs["preferred_lang"]
-        cookies["theme"] = prefs["preferred_theme"]
-        cookies.save()
-        return True
-    else:
-        for key in ["auth_user", "lang", "theme"]:
-            if key in cookies:
-                del cookies[key]
-        cookies.save()
-        st.session_state.pop("explicitly_logged_out", None)
-        return False
-
-# --- User Management ---
 def list_users():
     conn = get_conn()
     cur = conn.cursor()
@@ -165,3 +139,46 @@ def update_user_prefs(username: str, preferred_lang=None, preferred_theme=None):
     cur.execute("UPDATE user_settings SET preferred_lang=?, preferred_theme=? WHERE username=?",
                 (preferred_lang, preferred_theme, username))
     conn.commit()
+
+def restore_session_from_cookie(cookies):
+    """استعادة الجلسة من الكوكيز - معطل للمصادقة"""
+    # ❌ تعطيل استعادة الجلسة من الكوكيز
+    return False
+    
+    # الكود القديم محظور:
+    # if st.session_state.get("explicitly_logged_out"):
+    #     return False
+    # if SESSION_KEY in st.session_state:
+    #     return True
+    # username = cookies.get("auth_user")
+    # ... إلخ
+
+def restore_session_from_query_params():
+    """استعادة الجلسة من query parameters"""
+    if st.session_state.get("explicitly_logged_out"):
+        return False
+        
+    if SESSION_KEY in st.session_state:
+        return True
+        
+    # التحقق من وجود مصادقة في query params
+    if st.query_params.get("auth") == "true" and st.query_params.get("user"):
+        username = st.query_params["user"]
+        
+        conn = get_conn()
+        cur = conn.cursor()
+        cur.execute("SELECT username, role FROM users WHERE username = ?", (username,))
+        row = cur.fetchone()
+        
+        if row:
+            prefs = load_user_preferences(username)
+            st.session_state[SESSION_KEY] = {
+                "username": row[0],
+                "role": row[1],
+                "preferred_lang": prefs["preferred_lang"],
+                "preferred_theme": prefs["preferred_theme"]
+            }
+            st.session_state.pop("explicitly_logged_out", None)
+            return True
+    
+    return False

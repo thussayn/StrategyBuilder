@@ -20,12 +20,12 @@ def create_new_strategy(username, strategy_data):
             vision=strategy_data.get("edited_vision", strategy_data["vision"]),
             message=strategy_data.get("edited_message", strategy_data["message"]),
             objectives=strategy_data["objectives"],
-            values=strategy_data["values"],
+            strategic_values=strategy_data["strategic_values"],
             logo_path=strategy_data.get("logo_path")
         )
         return strategy_id, True
     except Exception as e:
-        st.error(f"خطأ في إنشاء الاستراتيجية: {str(e)}")
+        st.error(get_text("strategy_create_error").format(error=str(e)))
         return None, False
 
 def update_existing_strategy(strategy_id, username, strategy_data):
@@ -39,12 +39,12 @@ def update_existing_strategy(strategy_id, username, strategy_data):
             vision=strategy_data.get("edited_vision", strategy_data["vision"]),
             message=strategy_data.get("edited_message", strategy_data["message"]),
             objectives=strategy_data["objectives"],
-            values=strategy_data["values"],
+            strategic_values=strategy_data["strategic_values"],
             logo_path=strategy_data.get("logo_path")
         )
         return success
     except Exception as e:
-        st.error(f"خطأ في تحديث الاستراتيجية: {str(e)}")
+        st.error(get_text("strategy_update_error").format(error=str(e)))
         return False
 
 def delete_user_strategy(strategy_id, username):
@@ -53,7 +53,7 @@ def delete_user_strategy(strategy_id, username):
         success = delete_strategy(strategy_id, username)
         return success
     except Exception as e:
-        st.error(f"خطأ في حذف الاستراتيجية: {str(e)}")
+        st.error(get_text("strategy_delete_error").format(error=str(e)))
         return False
 
 def get_strategies_for_user(username):
@@ -62,7 +62,7 @@ def get_strategies_for_user(username):
         strategies = get_user_strategies(username)
         return strategies
     except Exception as e:
-        st.error(f"خطأ في جلب الاستراتيجيات: {str(e)}")
+        st.error(get_text("strategy_fetch_error").format(error=str(e)))
         return []
 
 def get_strategy_details(strategy_id, username):
@@ -71,7 +71,7 @@ def get_strategy_details(strategy_id, username):
         strategy = get_strategy_by_id(strategy_id, username)
         return strategy
     except Exception as e:
-        st.error(f"خطأ في جلب تفاصيل الاستراتيجية: {str(e)}")
+        st.error(get_text("strategy_details_error").format(error=str(e)))
         return None
 
 def save_custom_element_for_user(username, element_type, custom_text, original_text=None):
@@ -80,7 +80,7 @@ def save_custom_element_for_user(username, element_type, custom_text, original_t
         element_id = save_custom_element(username, element_type, custom_text, original_text)
         return element_id
     except Exception as e:
-        st.error(f"خطأ في حفظ العنصر المخصص: {str(e)}")
+        st.error(get_text("strategy_save_item_error").format(error=str(e)))
         return None
 
 def initialize_strategy_session():
@@ -94,7 +94,7 @@ def initialize_strategy_session():
             "vision": "", 
             "message": "", 
             "objectives": [], 
-            "values": [], 
+            "strategic_values": [], 
             "logo_path": None,
             "edited_vision": "",
             "edited_message": ""

@@ -726,7 +726,6 @@ def apply_theme(theme_key: str, lang: str):
 
     st.markdown(css, unsafe_allow_html=True)
 
-
 def apply_navigation_fix():
     """حل إضافي لمشاكل الـ navigation - تطبيق عالمي"""
     fix_css = """
@@ -766,7 +765,7 @@ def apply_navigation_fix():
     
     /* ========== تطبيق فونت Tajawal على كل العناصر العربية ========== */
     [data-testid="stAppViewContainer"] * {{
-        font-family: {font_family} !important;
+       font-family: {font_family} !important;
     }}
 
     /* تأكد من تطبيق الفونت على الـ inputs والـ buttons والـ labels */
@@ -779,17 +778,18 @@ def apply_navigation_fix():
     .stButton > button,
     h1, h2, h3, h4, h5, h6,
     .stMarkdown, .stText, .stAlert, .stDataFrame {{
-        font-family: {font_family} !important;
+       font-family: {font_family} !important;
     }}
 
     /* حل أخير: فرض على جميع العناصر أن تستخدم Tajawal عند اللغة العربية */
     html[dir="rtl"] * {{
-        font-family: 'Tajawal', sans-serif !important;
+       font-family: {font_family} !important;
     }}
     
     /* حل أخير: فرض على جميع عناصر الـ app أن تستخدم Tajawal عند اللغة العربية */
     [data-testid="stAppViewContainer"] * {
-    font-family: 'Tajawal', sans-serif !important;
+        font-family: 'Tajawal', sans-serif !important;
+       /* font-family: {font_family} !important; */
     }
     
     /* حل أخير: فرض على جميع عناصر الـ dropdown أن تستخدم Tajawal عند اللغة العربية */
@@ -799,5 +799,7 @@ def apply_navigation_fix():
     </style>
     """
     st.markdown(fix_css, unsafe_allow_html=True)
-
     
+    
+
+
