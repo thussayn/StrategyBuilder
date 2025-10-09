@@ -15,7 +15,7 @@ def export_to_word(strategy_data):
         from docx.oxml import OxmlElement
         from PIL import Image
     except ImportError:
-        st.error("مكتبة python-docx غير مثبتة. يرجى تثبيتها لتمكين تصدير Word.")
+        st.error(get_text("error_missing_docx_library"))
         return
 
     # إعدادات الخط العربي
@@ -202,29 +202,29 @@ def export_to_word(strategy_data):
                 except:
                     pass
 
-        _add_heading_rtl(doc, str(strategy_data.get("name", "استراتيجية")), level=1)
+        _add_heading_rtl(doc, str(strategy_data.get("name", get_text("strategy"))), level=1)
         doc.add_paragraph()
         
         if strategy_data.get("description"):
-            _add_heading_rtl(doc, "الوصف", level=2)
+            _add_heading_rtl(doc, get_text("strategy_description"), level=2)
             _add_paragraph_rtl(doc, str(strategy_data.get("description", "")))
             doc.add_paragraph()
         
-        _add_heading_rtl(doc, "الرؤية", level=2)
+        _add_heading_rtl(doc, get_text("vision"), level=2)
         _add_paragraph_rtl(doc, str(vision))
         doc.add_paragraph()
         
-        _add_heading_rtl(doc, "الرسالة", level=2)
+        _add_heading_rtl(doc, get_text("message"), level=2)
         _add_paragraph_rtl(doc, str(message))
         doc.add_paragraph()
         
-        _add_heading_rtl(doc, "الأهداف", level=2)
+        _add_heading_rtl(doc, get_text("strategic_objectives"), level=2)
         for obj in strategy_data.get("objectives", []):
             _add_bullet_rtl(doc, str(obj))
         doc.add_paragraph()
         
-        _add_heading_rtl(doc, "القيم", level=2)
-        for val in strategy_data.get("values", []):
+        _add_heading_rtl(doc, get_text("strategic_values"), level=2)
+        for val in strategy_data.get("strategic_values", []):
             _add_bullet_rtl(doc, str(val))
 
         for p in doc.paragraphs:
@@ -234,7 +234,7 @@ def export_to_word(strategy_data):
         doc.save(buffer)
         buffer.seek(0)
         
-        st.success("✅ تم إنشاء ملف Word بنجاح!")
+        st.success(get_text("strategy_export_word_success"))
         st.download_button(
             label=get_text("export_to_word"),
             data=buffer,
@@ -243,7 +243,7 @@ def export_to_word(strategy_data):
         )
         
     except Exception as e:
-        st.error(f"خطأ في إنشاء ملف Word: {str(e)}")
+        st.error(get_text("strategy_export_word_failed").format(error=str(e)))
 
 def export_to_pdf(strategy_data):
     """تصدير الاستراتيجية إلى ملف PDF"""
@@ -259,7 +259,7 @@ def export_to_pdf(strategy_data):
         from bidi.algorithm import get_display
         from PIL import Image as PILImage
     except ImportError:
-        st.error("المكتبات المطلوبة غير مثبتة. يرجى تثبيت: pip install reportlab arabic-reshaper python-bidi")
+        st.error(get_text("error_missing_pdf_libraries"))
         return
 
     def _process_arabic_text(text):
@@ -294,7 +294,7 @@ def export_to_pdf(strategy_data):
                         pdfmetrics.registerFont(TTFont('NotoNaskhArabic-Bold', font_path))
                         return 'NotoNaskhArabic', 'NotoNaskhArabic-Bold'
             
-            st.warning("⚠️ خط Noto Naskh Arabic غير موجود. جاري البحث عن خطوط بديلة...")
+            st.warning(get_text("missing_font_warning"))
             
             arabic_fonts = [
                 "arial.ttf", "tahoma.ttf", "times.ttf",
@@ -306,14 +306,14 @@ def export_to_pdf(strategy_data):
                 if os.path.exists(font_path):
                     pdfmetrics.registerFont(TTFont('ArabicFont', font_path))
                     pdfmetrics.registerFont(TTFont('ArabicFont-Bold', font_path))
-                    st.warning(f"⚠️ استخدام خط بديل: {os.path.basename(font_path)}")
+                    st.warning(f"⚠️ {get_text('warning_missing_font')} {os.path.basename(font_path)}")
                     return 'ArabicFont', 'ArabicFont-Bold'
             
-            st.error("❌ لم يتم العثور على أي خط يدعم العربية")
+            st.error(get_text("error_no_arabic_font"))
             return 'Helvetica', 'Helvetica-Bold'
             
         except Exception as e:
-            st.error(f"❌ خطأ في تحميل الخط: {e}")
+            st.error(get_text("error_no_arabic_font"))
             return 'Helvetica', 'Helvetica-Bold'
 
     buffer = BytesIO()
@@ -423,14 +423,14 @@ def export_to_pdf(strategy_data):
             story.append(Paragraph(desc_text, style_normal))
             story.append(Spacer(1, 15))
     
-    vision_heading = _process_arabic_text(get_text("select_vision"))
+    vision_heading = _process_arabic_text(get_text("vision"))
     vision_text = _process_arabic_text(vision)
     if vision_heading and vision_text:
         story.append(Paragraph(vision_heading, style_heading))
         story.append(Paragraph(vision_text, style_normal))
         story.append(Spacer(1, 15))
     
-    message_heading = _process_arabic_text(get_text("select_message"))
+    message_heading = _process_arabic_text(get_text("message"))
     message_text = _process_arabic_text(message)
     if message_heading and message_text:
         story.append(Paragraph(message_heading, style_heading))
@@ -447,9 +447,9 @@ def export_to_pdf(strategy_data):
         story.append(Spacer(1, 15))
     
     values_heading = _process_arabic_text(get_text("strategic_values"))
-    if values_heading and strategy_data.get("values"):
+    if values_heading and strategy_data.get("strategic_values"):
         story.append(Paragraph(values_heading, style_heading))
-        for val in strategy_data["values"]:
+        for val in strategy_data["strategic_values"]:
             val_text = _process_arabic_text("• " + str(val))
             if val_text:
                 story.append(Paragraph(val_text, style_bullet))
@@ -459,7 +459,7 @@ def export_to_pdf(strategy_data):
             doc.build(story)
             buffer.seek(0)
             
-            st.success("✅ تم إنشاء ملف PDF بنجاح باستخدام خط Noto Naskh Arabic!")
+            st.success(get_text("strategy_export_pdf_success"))
             st.download_button(
                 label=get_text("export_to_pdf"),
                 data=buffer,
@@ -467,14 +467,14 @@ def export_to_pdf(strategy_data):
                 mime="application/pdf"
             )
         else:
-            st.error("لا يوجد محتوى لتصديره إلى PDF")
+            st.error(get_text("no_content_to_export_pdf"))
     except Exception as e:
-        st.error(f"خطأ في إنشاء PDF: {str(e)}")
+        st.error(get_text("error_creating_pdf").format(error=str(e)))
         try:
-            st.info("جاري استخدام نسخة مبسطة...")
+            st.info(get_text("using_simple_pdf_export"))
             export_to_pdf_simple(strategy_data)
         except:
-            st.error("فشل إنشاء PDF. يرجى التحقق من تثبيت المكتبات المطلوبة.")
+            st.error(get_text("strategy_export_pdf_failed"))
 
 def export_to_pdf_simple(strategy_data):
     """نسخة مبسطة للطوارئ لتصدير PDF"""
@@ -485,7 +485,7 @@ def export_to_pdf_simple(strategy_data):
         from reportlab.lib.pagesizes import A4
         from reportlab.lib.units import inch
     except ImportError:
-        st.error("مكتبة reportlab غير مثبتة.")
+        st.error(get_text("missing_library_error"))
         return
 
     buffer = BytesIO()
@@ -530,20 +530,20 @@ def export_to_pdf_simple(strategy_data):
         story.append(Paragraph(str(strategy_data["description"]), style_normal))
         story.append(Spacer(1, 12))
     
-    story.append(Paragraph("الرؤية:", style_heading))
+    story.append(Paragraph(get_text("select_vision") + ":", style_heading))
     story.append(Paragraph(str(vision), style_normal))
     story.append(Spacer(1, 12))
     
-    story.append(Paragraph("الرسالة:", style_heading))
+    story.append(Paragraph(get_text("select_message") + ":", style_heading))
     story.append(Paragraph(str(message), style_normal))
     story.append(Spacer(1, 12))
     
-    story.append(Paragraph("الأهداف:", style_heading))
+    story.append(Paragraph(get_text("strategic_objectives") + ":", style_heading))
     for obj in strategy_data.get("objectives", []):
         story.append(Paragraph("• " + str(obj), style_normal))
     story.append(Spacer(1, 12))
     
-    story.append(Paragraph("القيم:", style_heading))
+    story.append(Paragraph(get_text("strategic_values") + ":", style_heading))
     for val in strategy_data.get("values", []):
         story.append(Paragraph("• " + str(val), style_normal))
     

@@ -47,8 +47,8 @@ def migrate():
         vision TEXT NOT NULL,
         message TEXT NOT NULL,
         objectives TEXT NOT NULL,
-        strategic_values TEXT NOT NULL,
-        logo_path TEXT,  -- ✅ الحقل الجديد
+        strategic_values TEXT NOT NULL,  -- ✅ استخدام الاسم الآمن
+        logo_path TEXT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )
@@ -79,15 +79,15 @@ def create_strategy(
     vision: str,
     message: str,
     objectives: List[str],
-    values: List[str],
-    logo_path: str = None  # ✅ الباراميتر الجديد
+    strategic_values: List[str],  # ✅ تغيير الباراميتر
+    logo_path: str = None
 ) -> int:
     conn = get_conn()
     cursor = conn.cursor()
     cursor.execute("""
         INSERT INTO strategies (username, name, description, vision, message, objectives, strategic_values, logo_path)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    """, (username, name, description, vision, message, json.dumps(objectives), json.dumps(values), logo_path))
+    """, (username, name, description, vision, message, json.dumps(objectives), json.dumps(strategic_values), logo_path))
     strategy_id = cursor.lastrowid
     conn.commit()
     conn.close()
@@ -110,8 +110,8 @@ def get_user_strategies(username: str) -> List[Dict]:
             "vision": row[4],
             "message": row[5],
             "objectives": json.loads(row[6]),
-            "values": json.loads(row[7]),
-            "logo_path": row[8],  # ✅ الحقل الجديد
+            "strategic_values": json.loads(row[7]),  # ✅ استخدام الاسم الآمن
+            "logo_path": row[8],
             "created_at": row[9],
             "updated_at": row[10]
         })
@@ -134,8 +134,8 @@ def get_strategy_by_id(strategy_id: int, username: str) -> Optional[Dict]:
         "vision": row[4],
         "message": row[5],
         "objectives": json.loads(row[6]),
-        "values": json.loads(row[7]),
-        "logo_path": row[8],  # ✅ الحقل الجديد
+        "strategic_values": json.loads(row[7]),  # ✅ استخدام الاسم الآمن
+        "logo_path": row[8],
         "created_at": row[9],
         "updated_at": row[10]
     }
@@ -149,8 +149,8 @@ def update_strategy(
     vision: str,
     message: str,
     objectives: List[str],
-    values: List[str],
-    logo_path: str = None  # ✅ الباراميتر الجديد
+    strategic_values: List[str],  # ✅ تغيير الباراميتر
+    logo_path: str = None
 ) -> bool:
     conn = get_conn()
     cursor = conn.cursor()
@@ -158,7 +158,7 @@ def update_strategy(
         UPDATE strategies
         SET name = ?, description = ?, vision = ?, message = ?, objectives = ?, strategic_values = ?, logo_path = ?, updated_at = CURRENT_TIMESTAMP
         WHERE id = ? AND username = ?
-    """, (name, description, vision, message, json.dumps(objectives), json.dumps(values), logo_path, strategy_id, username))
+    """, (name, description, vision, message, json.dumps(objectives), json.dumps(strategic_values), logo_path, strategy_id, username))
     changed = cursor.rowcount > 0
     conn.commit()
     conn.close()
@@ -174,7 +174,23 @@ def delete_strategy(strategy_id: int, username: str) -> bool:
     conn.close()
     return changed
 
-# دوال custom_elements تبقى كما هي بدون تغيير
+
+def update_strategy_logo(strategy_id: int, logo_path: str) -> bool:
+    """تحديث شعار الاستراتيجية فقط"""
+    conn = get_conn()
+    cursor = conn.cursor()
+    cursor.execute("""
+        UPDATE strategies
+        SET logo_path = ?, updated_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+    """, (logo_path, strategy_id))
+    changed = cursor.rowcount > 0
+    conn.commit()
+    conn.close()
+    return changed
+
+
+# دوال custom_elements تبقى كما هي
 def save_custom_element(username: str, element_type: str, custom_text: str, original_text: str = None) -> int:
     conn = get_conn()
     cursor = conn.cursor()

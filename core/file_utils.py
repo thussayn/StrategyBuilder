@@ -19,29 +19,44 @@ def validate_logo_file(uploaded_file):
     return True
 
 def save_logo_file(uploaded_file, username, strategy_id):
-    """حفظ ملف اللوجو وإرجاع المسار"""
+    """حفظ ملف الشعار وإرجاع المسار"""
     try:
-        # استخدام assets/logos كمجلد للحفظ
-        upload_folder = "assets/logos"
+        # ✅ الحفظ مباشرة في assets/logos بدون مجلدات فرعية
+        logos_dir = "assets/logos"
+        os.makedirs(logos_dir, exist_ok=True)
         
-        # إنشاء المجلد إذا لم يكن موجوداً
-        os.makedirs(upload_folder, exist_ok=True)
+        # ✅ إنشاء اسم فريد للملف
+        file_extension = os.path.splitext(uploaded_file.name)[1].lower()
+        filename = f"strategy_{strategy_id}_{int(time.time())}{file_extension}"
+        file_path = os.path.join(logos_dir, filename)
         
-        # إنشاء اسم فريد للملف
-        file_ext = os.path.splitext(uploaded_file.name)[1].lower()
-        filename = f"{username}_{strategy_id}_{int(time.time())}{file_ext}"
-        file_path = os.path.join(upload_folder, filename)
-        
-        # حفظ الملف
+        # ✅ حفظ الملف
         with open(file_path, "wb") as f:
-            f.write(uploaded_file.getbuffer())
+            f.write(uploaded_file.getvalue())
         
-        return file_path
-        
+        # ✅ التحقق من الحفظ
+        if os.path.exists(file_path) and os.path.getsize(file_path) > 0:
+            print(f"✅ تم حفظ الشعار في: {file_path}")
+            return file_path
+        else:
+            print(f"❌ فشل حفظ الشعار في: {file_path}")
+            return None
+            
     except Exception as e:
-        st.error(f"خطأ في رفع الشعار: {str(e)}")
+        print(f"❌ خطأ في حفظ الشعار: {str(e)}")
         return None
 
+def delete_logo_file(logo_path):
+    """حذف ملف اللوجو"""
+    try:
+        if logo_path and os.path.exists(logo_path):
+            os.remove(logo_path)
+            print(f"✅ تم حذف الشعار: {logo_path}")
+            return True
+    except Exception as e:
+        print(f"❌ خطأ في حذف الشعار: {str(e)}")
+    return False
+    
 def delete_logo_file(logo_path):
     """حذف ملف اللوجو"""
     try:

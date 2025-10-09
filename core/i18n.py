@@ -6,186 +6,514 @@ LANGS = {
     "ar": {"label": "العربية", "dir": "rtl"},
 }
 
-_DEF_TEXTS = {
-    # === App Structure ===
-    "app_title": {"en": "Unified Strategy Management System", "ar": "نظام  إدارة الاستراتيجيات الموحد"},
-    "language": {"en": "Language", "ar": "اللغة"},
-    "theme": {"en": "Theme", "ar": "الثيم"},
-    "logout": {"en": "Log out", "ar": "تسجيل الخروج"},
-    "home_title": {"en": "Home", "ar": "الصفحة الرئيسية"},
-    "about_title": {"en": "About", "ar": "حول"},
-    "about_content": {
-        "en": "This is the About page of the Secure Modular Starter application.",
-        "ar": "هذه هي صفحة حول تطبيق Secure Modular Starter."
-    },
-    "dashboard": {"en": "Dashboard", "ar": "لوحة التحكم"},
-    "settings": {"en": "Settings", "ar": "الإعدادات"},
-    "welcome_msg": {"en": "Welcome to your secure starter!", "ar": "مرحبًا بك في القالب الآمن!"},
-    "app_title_label": {"en": "App Title", "ar": "عنوان التطبيق"},
+_DEF_TEXTS = {'about_content': {'ar': 'هذه هي صفحة حول التطبيق',
+                   'en': 'This is the About page of the application.'},
+        'about_title': {'ar': 'حول', 'en': 'About'},
+        'add_objective': {'ar': 'إضافة هدف', 'en': 'Add Objective'},
+        'add_value': {'ar': 'إضافة قيمة', 'en': 'Add Value'},
+        'admin': {'ar': 'مسؤول', 'en': 'Admin'},
+        'admin_dashboard_title': {'ar': 'لوحة تحكم المسؤول', 'en': 'Admin Dashboard'},
+        'admin_dashboard_welcome': {'ar': 'مرحبًا، أيها المسؤول!', 'en': 'Welcome, Admin!'},
+        'all_bank_objectives': {'ar': 'جميع أهداف البنك', 'en': 'All objectives from the bank'},
+        'all_bank_values': {'ar': 'جميع القيم من البنك', 'en': 'All values from the bank'},
+        'app_title': {'ar': 'نظام  إدارة الاستراتيجيات الموحد',
+        'en': 'Unified Strategy Management System'},
+        'app_title_label': {'ar': 'عنوان التطبيق', 'en': 'App Title'},
+    'ar': {'about_title': 'حول النظام',
+        'admin_dashboard_title': 'لوحة تحكم المدير',
+        'admin_dashboard_welcome': 'مرحبًا أيها المدير!',
+        'auth_required': 'يجب تسجيل الدخول للمتابعة.',
+        'create_user_button': 'إنشاء مستخدم جديد',
+        'dashboard': 'لوحة التحكم',
+        'editor_dashboard_title': 'لوحة تحكم المحرر',
+        'editor_dashboard_welcome': 'مرحبًا أيها المحرر!',
+        'footer_text': 'جميع الحقوق محفوظة © App8',
+        'home_title': 'الصفحة الرئيسية',
+        'invalid_credentials': 'بيانات الدخول غير صحيحة.',
+        'language_applied': 'تم تحديث اللغة بنجاح.',
+        'language_label': 'اللغة',
+        'logged_in_success': 'تم تسجيل الدخول بنجاح.',
+        'logged_out_success': 'تم تسجيل الخروج.',
+        'login_button': 'تسجيل الدخول',
+        'login_password': 'كلمة المرور',
+        'login_title': 'تسجيل الدخول',
+        'login_username': 'اسم المستخدم',
+        'logout': 'تسجيل الخروج',
+        'missing_font_warning': '⚠️ خط Noto Naskh Arabic غير موجود. يتم البحث عن بدائل...',
+        'missing_library_error': '❌ المكتبة المطلوبة غير مثبتة.',
+        'operation_failed': 'فشلت العملية. حاول مرة أخرى.',
+        'remember_me': 'تذكرني',
+        'save_settings': 'حفظ الإعدادات',
+        'settings': 'الإعدادات',
+        'settings_title': 'إعدادات المستخدم',
+        'strategy_add_button': '➕ إضافة استراتيجية',
+        'strategy_bank_not_found': '⚠️ لم يتم العثور على ملف بنك الاستراتيجية.',
+        'strategy_column_goal': 'الهدف',
+        'strategy_column_message': 'الرسالة',
+        'strategy_column_value': 'القيمة',
+        'strategy_create_error': 'خطأ في إنشاء الاستراتيجية: {error}',
+        'strategy_delete_button': '🗑️ حذف',
+        'strategy_delete_error': 'خطأ في حذف الاستراتيجية: {error}',
+        'strategy_details_error': 'خطأ في جلب تفاصيل الاستراتيجية: {error}',
+        'strategy_edit_button': '✏️ تعديل الاستراتيجية',
+        'strategy_export_pdf_failed': '❌ فشل إنشاء ملف PDF.',
+        'strategy_export_pdf_success': '✅ تم إنشاء ملف PDF بنجاح!',
+        'strategy_export_word_success': '✅ تم إنشاء ملف Word بنجاح!',
+        'strategy_fetch_error': 'خطأ في جلب الاستراتيجيات: {error}',
+        'strategy_management': 'إدارة الاستراتيجيات',
+        'strategy_not_found': 'لم يتم العثور على الاستراتيجية.',
+        'strategy_save_item_error': 'خطأ في حفظ العنصر المخصص: {error}',
+        'strategy_table_header': 'قائمة الاستراتيجيات',
+        'strategy_update_error': 'خطأ في تحديث الاستراتيجية: {error}',
+        'theme_applied': 'تم تطبيق السمة بنجاح.',
+        'theme_label': 'السمة',
+        'unknown_error': 'حدث خطأ غير معروف.',
+        'user_created_success': 'تم إنشاء المستخدم بنجاح.',
+        'viewer_dashboard_title': 'لوحة تحكم المشاهد',
+        'viewer_dashboard_welcome': 'مرحبًا أيها المشاهد!',
+        'welcome_user': 'مرحبًا، {username}!'},
+        'arabic': {'ar': 'العربية', 'en': 'Arabic'},
+        'are_you_sure': {'ar': 'هل أنت متأكد؟', 'en': 'Are you sure?'},
+        'back': {'ar': 'السابق', 'en': 'Back'},
+        'back_to_home': {'ar': '← العودة للرئيسية', 'en': '← Back to Home'},
+        'back_to_strategy_list': {'ar': 'العودة إلى قائمة الاستراتيجيات', 'en': 'Back to Strategy List'},
+        'browse_messages': {'ar': 'استعراض الرسائل', 'en': 'Browse Messages'},
+        'browse_visions': {'ar': 'استعراض الرؤى', 'en': 'Browse Visions'},
+        'cancel': {'ar': 'إلغاء', 'en': 'Cancel'},
+        'change_logo': {'ar': 'تغيير الشعار', 'en': 'Change Logo'},
+        'confirm_selection': {'ar': 'تأكيد الاختيار', 'en': 'Confirm Selection'},
+        'create_new_strategy': {'ar': 'إنشاء استراتيجية جديدة', 'en': 'Create New Strategy'},
+        'create_new_user': {'ar': 'إنشاء مستخدم جديد', 'en': 'Create New User'},
+        'create_user_button': {'ar': 'إنشاء مستخدم', 'en': 'Create User'},
+        'current_logo': {'ar': 'الشعار الحالي', 'en': 'Current Logo'},
+        'current_theme': {'ar': 'الثيم الحالي', 'en': 'Current Theme'},
+        'dark': {'ar': 'داكن', 'en': 'Dark'},
+        'dashboard': {'ar': 'لوحة التحكم', 'en': 'Dashboard'},
+        'delete': {'ar': 'حذف', 'en': 'Delete'},
+        'download_word_file': {'ar': 'تنزيل ملف Word', 'en': 'Download Word File'},
+        'edit': {'ar': 'تعديل', 'en': 'Edit'},
+        'edit_or_create_message': {'ar': 'عدّل أو أنشئ رسالة:', 'en': 'Edit or create message:'},
+        'edit_or_create_vision': {'ar': 'عدّل أو أنشئ رؤية:', 'en': 'Edit or create vision:'},
+        'editor': {'ar': 'محرر', 'en': 'Editor'},
+        'editor_dashboard_title': {'ar': 'لوحة تحكم المحرر', 'en': 'Editor Dashboard'},
+        'editor_dashboard_welcome': {'ar': 'مرحبًا، أيها المحرر!', 'en': 'Welcome, Editor!'},
+ 'en': {'about_title': 'About',
+        'admin_dashboard_title': 'Admin Dashboard',
+        'admin_dashboard_welcome': 'Welcome, Administrator!',
+        'auth_required': 'You must log in to continue.',
+        'create_user_button': 'Create New User',
+        'dashboard': 'Dashboard',
+        'editor_dashboard_title': 'Editor Dashboard',
+        'editor_dashboard_welcome': 'Welcome, Editor!',
+        'footer_text': 'All rights reserved © App8',
+        'home_title': 'Home',
+        'invalid_credentials': 'Invalid username or password.',
+        'language_applied': 'Language updated successfully.',
+        'language_label': 'Language',
+        'logged_in_success': 'Logged in successfully.',
+        'logged_out_success': 'You have been logged out.',
+        'login_button': 'Log In',
+        'login_password': 'Password',
+        'login_title': 'Sign In',
+        'login_username': 'Username',
+        'logout': 'Logout',
+        'missing_font_warning': '⚠️ Noto Naskh Arabic font not found. Searching for '
+                                'alternatives...',
+        'missing_library_error': '❌ Required library not installed.',
+        'operation_failed': 'Operation failed. Please try again.',
+        'remember_me': 'Remember me',
+        'save_settings': 'Save Settings',
+        'settings': 'Settings',
+        'settings_title': 'User Settings',
+        'strategy_add_button': '➕ Add Strategy',
+        'strategy_bank_not_found': '⚠️ Strategy bank file not found.',
+        'strategy_column_goal': 'Goal',
+        'strategy_column_message': 'Message',
+        'strategy_column_value': 'Value',
+        'strategy_create_error': 'Error creating strategy: {error}',
+        'strategy_delete_button': '🗑️ Delete',
+        'strategy_delete_error': 'Error deleting strategy: {error}',
+        'strategy_details_error': 'Error fetching strategy details: {error}',
+        'strategy_edit_button': '✏️ Edit Strategy',
+        'strategy_export_pdf_failed': '❌ Failed to create PDF file.',
+        'strategy_export_pdf_success': '✅ PDF file created successfully!',
+        'strategy_export_word_success': '✅ Word file created successfully!',
+        'strategy_fetch_error': 'Error fetching strategies: {error}',
+        'strategy_management': 'Strategy Management',
+        'strategy_not_found': 'Strategy not found.',
+        'strategy_save_item_error': 'Error saving custom item: {error}',
+        'strategy_table_header': 'List of Strategies',
+        'strategy_update_error': 'Error updating strategy: {error}',
+        'theme_applied': 'Theme applied successfully.',
+        'theme_label': 'Theme',
+        'unknown_error': 'An unknown error occurred.',
+        'user_created_success': 'User created successfully.',
+        'viewer_dashboard_title': 'Viewer Dashboard',
+        'viewer_dashboard_welcome': 'Welcome, Viewer!',
+        'welcome_user': 'Welcome, {username}!'},
+        'english': {'ar': 'الإنجليزية', 'en': 'English'},
+        'error': {'ar': 'خطأ', 'en': 'Error'},
+        'error_deleting_strategy': {'ar': 'خطأ أثناء حذف الاستراتيجية.', 'en': 'Error deleting strategy.'},
+        'export_to_pdf': {'ar': 'تصدير إلى PDF', 'en': 'Export to PDF'},
+        'export_to_word': {'ar': 'تصدير إلى Word', 'en': 'Export to Word'},
+        'home_page_title': {'ar': 'الصفحة الرئيسية', 'en': 'Home Page'},
+        'home_page_welcome': {'ar': 'مرحبًا بك في الصفحة الرئيسية!', 'en': 'Welcome to the Home page!'},
+        'home_title': {'ar': 'الصفحة الرئيسية', 'en': 'Home'},
+        'invalid_logo_format': {'ar': 'صيغة الشعار غير صالحة. المسموح: PNG, JPG, JPEG',
+                         'en': 'Invalid logo format. Allowed: PNG, JPG, JPEG'},
+        'invalid_password': {'ar': 'كلمة المرور غير صحيحة', 'en': 'Invalid password'},
+        'language': {'ar': 'اللغة', 'en': 'Language'},
+        'language_selector_label': {'ar': 'اللغة', 'en': 'Language'},
+        'light': {'ar': 'فاتح', 'en': 'Light'},
+        'loading': {'ar': 'جاري التحميل...', 'en': 'Loading...'},
+        'logged_in_success': {'ar': 'تم تسجيل الدخول بنجاح!', 'en': 'Logged in successfully!'},
+        'logged_out_success': {'ar': 'تم تسجيل الخروج بنجاح.',
+                        'en': 'You have been logged out successfully.'},
+        'login': {'ar': 'تسجيل الدخول', 'en': 'Login'},
+        'login_button': {'ar': 'تسجيل الدخول', 'en': 'Login'},
+        'logo_removed_success': {'ar': 'تم إزالة الشعار بنجاح!', 'en': 'Logo removed successfully!'},
+        'logo_size_exceeded': {'ar': 'حجم الشعار يتجاوز الحد المسموح 5MB',
+                        'en': 'Logo size exceeds 5MB limit'},
+        'logo_upload_error': {'ar': 'خطأ في رفع الشعار', 'en': 'Error uploading logo'},
+        'logo_upload_help': {'ar': 'الحد الأقصى 5MB - PNG, JPG, JPEG',
+                      'en': 'Max size 5MB - PNG, JPG, JPEG'},
+        'logo_uploaded_success': {'ar': 'تم رفع الشعار بنجاح!', 'en': 'Logo uploaded successfully!'},
+        'logo_will_appear_in_exports': {'ar': 'سيظهر الشعار في تفاصيل الاستراتيجية وعمليات التصدير',
+                                 'en': 'Logo will appear in strategy details and exports'},
+        'logout': {'ar': 'تسجيل الخروج', 'en': 'Log out'},
+        'message_cannot_be_empty': {'ar': 'لا يمكن أن تكون الرسالة فارغة.',
+                             'en': 'Message cannot be empty.'},
+        'missing_credentials': {'ar': 'بيانات الاعتماد مفقودة', 'en': 'Missing credentials'},
+        'modern_light': {'ar': 'فاتح عصري', 'en': 'Modern Light'},
+        'must_be_logged_in': {'ar': 'يجب تسجيل الدخول للوصول إلى الإعدادات.',
+                       'en': 'You must be logged in to access settings.'},
+        'no': {'ar': 'لا', 'en': 'No'},
+        'no_data': {'ar': 'لا توجد بيانات متاحة', 'en': 'No data available'},
+        'no_linked_objectives': {'ar': 'لا توجد أهداف مرتبطة بهذه الرسالة.',
+                          'en': 'No objectives linked to this message.'},
+        'no_linked_values': {'ar': 'لا توجد قيم مرتبطة بهذه الرسالة.',
+                      'en': 'No values linked to this message.'},
+        'no_logo_uploaded': {'ar': 'لا يوجد شعار مرفوع', 'en': 'No logo uploaded'},
+        'no_messages_available': {'ar': 'لا توجد رسائل متاحة لهذه الرؤية.',
+                           'en': 'No messages available for this vision.'},
+        'no_objectives_selected': {'ar': 'لم يتم اختيار أي أهداف بعد.',
+                            'en': 'No objectives selected yet.'},
+        'no_saved_strategies': {'ar': 'لا توجد استراتيجيات محفوظة بعد.', 'en': 'No saved strategies yet.'},
+        'no_values_selected': {'ar': 'لم يتم اختيار أي قيم بعد.', 'en': 'No values selected yet.'},
+        'no_visions_available': {'ar': 'لا توجد رؤى متاحة.', 'en': 'No visions available.'},
+        'objectives_linked_to_message': {'ar': 'الأهداف المرتبطة بالرسالة',
+                                  'en': 'Objectives linked to the message'},
+        'ok': {'ar': 'تم', 'en': 'OK'},
+        'or_add_new_objective': {'ar': 'أضف هدفًا جديدًا', 'en': 'Add new objective'},
+        'or_add_new_value': {'ar': 'أضف قيمة جديدة', 'en': 'Add new value'},
+        'password': {'ar': 'كلمة المرور', 'en': 'Password'},
+        'please_select_vision_first': {'ar': 'يرجى اختيار رؤية أولاً.',
+                                'en': 'Please select a vision first.'},
+        'preview_and_save': {'ar': 'معاينة وحفظ', 'en': 'Preview & Save'},
+        'professional_dark': {'ar': 'داكن احترافي', 'en': 'Professional Dark'},
+        'remember_me': {'ar': 'تذكرني', 'en': 'Remember me'},
+        'remove_logo': {'ar': 'إزالة الشعار', 'en': 'Remove Logo'},
+        'role': {'ar': 'الدور', 'en': 'Role'},
+        'saudi': {'ar': 'سعودي', 'en': 'Saudi'},
+        'save': {'ar': 'حفظ', 'en': 'Save'},
+        'save_and_continue': {'ar': 'حفظ والمتابعة', 'en': 'Save & Continue'},
+        'save_changes': {'ar': 'حفظ التغييرات', 'en': 'Save Changes'},
+        'save_strategy': {'ar': 'حفظ الاستراتيجية', 'en': 'Save Strategy'},
+        'saved_strategies': {'ar': 'الاستراتيجيات المحفوظة', 'en': 'Saved Strategies'},
+        'select_from_all_objectives': {'ar': 'اختر من جميع الأهداف', 'en': 'Select from all objectives'},
+        'select_from_all_values': {'ar': 'اختر من جميع القيم', 'en': 'Select from all values'},
+        'select_from_linked_objectives': {'ar': 'اختر من الأهداف المرتبطة',
+                                        'en': 'Select from linked objectives'},
+        'select_from_linked_values': {'ar': 'اختر من القيم المرتبطة', 'en': 'Select from linked values'},
+        'select_message': {'ar': 'اختر رسالة', 'en': 'Select Message'},
+        'select_message_from_list': {'ar': 'اختر من الرسائل المتاحة',
+                                    'en': 'Select from available messages'},
+        'select_strategic_values': {'ar': 'اختر القيم الاستراتيجية', 'en': 'Select strategic values'},
+        'select_vision': {'ar': 'اختر رؤية', 'en': 'Select Vision'},
+        'select_vision_from_list': {'ar': 'اختر رؤية من القائمة', 'en': 'Select a vision from the list'},
+        'selected_objectives': {'ar': 'الأهداف المختارة', 'en': 'Selected Objectives'},
+        'selected_values': {'ar': 'القيم المختارة', 'en': 'Selected Values'},
+        'settings': {'ar': 'الإعدادات', 'en': 'Settings'},
+        'settings_saved': {'ar': 'تم حفظ الإعدادات بنجاح!', 'en': 'Settings saved successfully!'},
+        'soft': {'ar': 'رقيق', 'en': 'Soft'},
+        'strategic_objectives': {'ar': 'الأهداف الاستراتيجية', 'en': 'Strategic Objectives'},
+        'strategic_values': {'ar': 'القيم الاستراتيجية', 'en': 'Strategic Values'},
+        'strategy_deleted_success': {'ar': 'تم حذف الاستراتيجية بنجاح.',
+                                    'en': 'Strategy deleted successfully.'},
+        'strategy_description': {'ar': 'الوصف (اختياري)', 'en': 'Description (Optional)'},
+        'strategy_logo_caption': {'ar': 'شعار الاستراتيجية', 'en': 'Strategy Logo'},
+        'strategy_management': {'ar': 'إدارة الاستراتيجيات', 'en': 'Strategy Management'},
+        'strategy_name': {'ar': 'اسم الاستراتيجية', 'en': 'Strategy Name'},
+        'strategy_name_required': {'ar': 'اسم الاستراتيجية مطلوب', 'en': 'Strategy name is required'},
+        'strategy_saved_success': {'ar': 'تم حفظ الاستراتيجية بنجاح!',
+                                    'en': 'Strategy saved successfully!'},
+        'success': {'ar': 'نجاح', 'en': 'Success'},
+        'theme': {'ar': 'الثيم', 'en': 'Theme'},
+        'theme_change_hint': {'ar': '💡 لتغيير الثيم، يرجى استخدام محدد الثيم في الشريط الجانبي.',
+                            'en': '💡 To change the theme, please use the theme selector in the '
+                                    'sidebar.'},
+        'theme_selector_label': {'ar': 'الثيم', 'en': 'Theme'},
+        'unknown_error': {'ar': 'حدث خطأ غير معروف', 'en': 'An unknown error occurred'},
+        'update_from_list': {'ar': 'تحديث من القائمة', 'en': 'Update from list'},
+        'upload_logo': {'ar': 'رفع الشعار', 'en': 'Upload Logo'},
+        'use_browser_print_for_pdf': {'ar': 'استخدم طباعة المتصفح → حفظ كـ PDF لتصدير هذه الاستراتيجية.',
+                                    'en': "Use your browser's Print → Save as PDF to export this "
+                                            'strategy.'},
+        'user_created_success': {'ar': 'تم إنشاء المستخدم بنجاح!', 'en': 'User created successfully!'},
+        'user_not_found': {'ar': 'المستخدم غير موجود', 'en': 'User not found'},
+        'username': {'ar': 'اسم المستخدم', 'en': 'Username'},
+        'username_exists': {'ar': 'اسم المستخدم موجود مسبقًا', 'en': 'Username already exists'},
+        'username_password_required': {'ar': 'اسم المستخدم وكلمة المرور مطلوبان',
+                                        'en': 'Username and password are required'},
+        'values_linked_to_message': {'ar': 'القيم المرتبطة بالرسالة',
+                                    'en': 'Values linked to the message'},
+        'view': {'ar': 'عرض', 'en': 'View'},
+        'viewer': {'ar': 'مشاهد', 'en': 'Viewer'},
+        'viewer_dashboard_title': {'ar': 'لوحة تحكم المشاهد', 'en': 'Viewer Dashboard'},
+        'viewer_dashboard_welcome': {'ar': 'مرحبًا، أيها المشاهد!', 'en': 'Welcome, Viewer!'},
+        'vision_cannot_be_empty': {'ar': 'لا يمكن أن تكون الرؤية فارغة.', 'en': 'Vision cannot be empty.'},
+        'warm_earth': {'ar': 'ألوان الأرض', 'en': 'Warm Earth'},
+        'welcome_msg': {'ar': 'مرحبًا بك في نظام إدارة الاستراتيجيات الموحد!', 'en': 'Welcome to Unified Strategy Management System!'},
+        'yes': {'ar': 'نعم', 'en': 'Yes'},
+        "page_title": {"en": "Unified Strategy Management System","ar": "نظام إدارة الاستراتيجيات الموحد"},
+        "role_admin": {"en": "Admin", "ar": "مسؤول"},
+        "role_editor": {"en": "Editor", "ar": "محرر"},
+        "role_viewer": {"en": "Viewer", "ar": "مشاهد"},
+        "slogan_text": {
+            "en": "A complete system for managing strategies and business planning.",
+            "ar": "نظام متكامل لإدارة الاستراتيجيات وتخطيط الأعمال."
+        },
+        "footer_text_full": {
+            "en": "All rights reserved © 2025 - Basic Systems Co.",
+            "ar": "جميع الحقوق محفوظة © 2025 - شركة بيزك سيستمز."
+        },
+        "footer_company_link": {
+            "en": "basicsystems.sa",
+            "ar": "basicsystems.sa"
+        },
+    # إضافات جديدة خاصة بملف strategy_export.py
+        "error_missing_docx_library": {
+            "ar": "❌ مكتبة python-docx غير مثبتة. يرجى تثبيتها.",
+            "en": "❌ The python-docx library is not installed. Please install it to enable Word export."
+        },
+        "error_creating_word": {
+            "ar": "❌ حدث خطأ أثناء إنشاء ملف Word.",
+            "en": "❌ An error occurred while creating the Word file."
+        },
+        "word_export_success": {
+            "ar": "✅ تم إنشاء ملف Word بنجاح!",
+            "en": "✅ Word file created successfully!"
+        },
+        "error_missing_pdf_libraries": {
+            "ar": "❌ المكتبات المطلوبة غير مثبتة لتصدير PDF.",
+            "en": "❌ Required libraries for PDF export are not installed."
+        },
+        "warning_missing_font": {
+            "ar": "⚠️ لم يتم العثور على خط Noto Naskh Arabic. سيتم استخدام خط بديل.",
+            "en": "⚠️ Noto Naskh Arabic font not found. A fallback font will be used."
+        },
+        "error_no_arabic_font": {
+            "ar": "❌ لم يتم العثور على أي خط يدعم العربية.",
+            "en": "❌ No Arabic-supporting font was found."
+        },
+        "pdf_export_success": {
+            "ar": "✅ تم إنشاء ملف PDF بنجاح!",
+            "en": "✅ PDF file created successfully!"
+        },
+        "error_creating_pdf": {
+            "ar": "❌ حدث خطأ أثناء إنشاء ملف PDF.",
+            "en": "❌ An error occurred while creating the PDF file."
+        },
+        "strategy": {
+            "ar": "استراتيجية",
+            "en": "Strategy"
+        },
+        "vision": {
+            "ar": "الرؤية",
+            "en": "Vision"
+        },
+        "message": {
+            "ar": "الرسالة",
+            "en": "Mission"
+        },
+        "no_visions_available": {
+        "en": "No visions available.",
+        "ar": "لا توجد رؤى متاحة."
+        },
+        "select_vision_from_list": {
+            "en": "Select a vision from the list:",
+            "ar": "اختر رؤية من القائمة:"
+        },
+        "confirm_selection": {
+            "en": "Confirm Selection",
+            "ar": "تأكيد الاختيار"
+        },
+        "please_select_vision_first": {
+            "en": "Please select a vision first.",
+            "ar": "يرجى اختيار الرؤية أولاً."
+        },
+        "no_messages_available": {
+            "en": "No messages available.",
+            "ar": "لا توجد رسائل متاحة."
+        },
+        "select_message_from_list": {
+            "en": "Select a message from the list:",
+            "ar": "اختر رسالة من القائمة:"
+        },
+        "no_saved_strategies": {
+            "en": "No saved strategies yet.",
+            "ar": "لا توجد استراتيجيات محفوظة بعد."
+        },
+        "saved_strategies": {
+            "en": "Saved Strategies",
+            "ar": "الاستراتيجيات المحفوظة"
+        },
+        "strategy_logo_caption": {
+            "en": "Strategy Logo",
+            "ar": "شعار الاستراتيجية"
+        },
+        "edit": {"en": "Edit", "ar": "تعديل"},
+        "delete": {"en": "Delete", "ar": "حذف"},
+        "view": {"en": "View", "ar": "عرض"},
+        "strategy_deleted_success": {
+            "en": "Strategy deleted successfully.",
+            "ar": "تم حذف الاستراتيجية بنجاح."
+        },
+        "error_deleting_strategy": {
+            "en": "Failed to delete strategy.",
+            "ar": "حدث خطأ أثناء حذف الاستراتيجية."
+        },
+        "create_new_strategy": {
+            "en": "Create New Strategy",
+            "ar": "إنشاء استراتيجية جديدة"
+        },
 
-    # === Authentication ===
-    "login": {"en": "Login", "ar": "تسجيل الدخول"},
-    "username": {"en": "Username", "ar": "اسم المستخدم"},
-    "password": {"en": "Password", "ar": "كلمة المرور"},
-    "remember_me": {"en": "Remember me", "ar": "تذكرني"},
-    "login_button": {"en": "Login", "ar": "تسجيل الدخول"},
-    "logged_in_success": {"en": "Logged in successfully!", "ar": "تم تسجيل الدخول بنجاح!"},
-    "logged_out_success": {"en": "You have been logged out successfully.", "ar": "تم تسجيل الخروج بنجاح."},
+        "edit_or_create_vision": {
+            "en": "Edit or create your vision:",
+            "ar": "حرر أو أنشئ رؤيتك:"
+        },
+        "browse_visions": {
+            "en": "Browse Visions",
+            "ar": "تصفح الرؤى"
+        },
+        "save_and_continue": {
+            "en": "Save and Continue",
+            "ar": "حفظ ومتابعة"
+        },
+        "vision_cannot_be_empty": {
+            "en": "Vision cannot be empty.",
+            "ar": "لا يمكن أن تكون الرؤية فارغة."
+        },
 
-    # === User Management ===
-    "create_new_user": {"en": "Create New User", "ar": "إنشاء مستخدم جديد"},
-    "create_user_button": {"en": "Create User", "ar": "إنشاء مستخدم"},
-    "user_created_success": {"en": "User created successfully!", "ar": "تم إنشاء المستخدم بنجاح!"},
-    "role": {"en": "Role", "ar": "الدور"},
-    "admin": {"en": "Admin", "ar": "مسؤول"},
-    "editor": {"en": "Editor", "ar": "محرر"},
-    "viewer": {"en": "Viewer", "ar": "مشاهد"},
+        "edit_or_create_message": {
+            "en": "Edit or create your message:",
+            "ar": "حرر أو أنشئ رسالتك:"
+        },
+        "browse_messages": {
+            "en": "Browse Messages",
+            "ar": "تصفح الرسائل"
+        },
+        "message_cannot_be_empty": {
+            "en": "Message cannot be empty.",
+            "ar": "لا يمكن أن تكون الرسالة فارغة."
+        },
+        "back": {"en": "Back", "ar": "رجوع"},
 
-    # === Settings Form ===
-    "save": {"en": "Save", "ar": "حفظ"},
-    "cancel": {"en": "Cancel", "ar": "إلغاء"},
-    "settings_saved": {"en": "Settings saved successfully!", "ar": "تم حفظ الإعدادات بنجاح!"},
-    "must_be_logged_in": {
-        "en": "You must be logged in to access settings.",
-        "ar": "يجب تسجيل الدخول للوصول إلى الإعدادات."
-    },
-    "current_theme": {"en": "Current Theme", "ar": "الثيم الحالي"},
-    "theme_change_hint": {
-        "en": "💡 To change the theme, please use the theme selector in the sidebar.",
-        "ar": "💡 لتغيير الثيم، يرجى استخدام محدد الثيم في الشريط الجانبي."
-    },
-    "back_to_home": {"en": "← Back to Home", "ar": "← العودة للرئيسية"},
+        "objectives_linked_to_message": {
+            "en": "Objectives linked to this message",
+            "ar": "الأهداف المرتبطة بهذه الرسالة"
+        },
+        "select_from_linked_objectives": {
+            "en": "Select from linked objectives:",
+            "ar": "اختر من الأهداف المرتبطة:"
+        },
+        "no_linked_objectives": {
+            "en": "No linked objectives available.",
+            "ar": "لا توجد أهداف مرتبطة."
+        },
+        "all_bank_objectives": {
+            "en": "All available objectives",
+            "ar": "كافة الأهداف المتاحة"
+        },
+        "select_from_all_objectives": {
+            "en": "Select from all objectives:",
+            "ar": "اختر من جميع الأهداف:"
+        },
+        "or_add_new_objective": {
+            "en": "Or add a new objective:",
+            "ar": "أو أضف هدفًا جديدًا:"
+        },
+        "add_objective": {"en": "Add Objective", "ar": "إضافة هدف"},
+        "selected_objectives": {"en": "Selected Objectives", "ar": "الأهداف المختارة"},
+        "no_objectives_selected": {"en": "No objectives selected.", "ar": "لم يتم اختيار أي أهداف."},
 
-    # === Language & Theme Options ===
-    "language_selector_label": {"en": "Language", "ar": "اللغة"},
-    "theme_selector_label": {"en": "Theme", "ar": "الثيم"},
-    "english": {"en": "English", "ar": "الإنجليزية"},
-    "arabic": {"en": "Arabic", "ar": "العربية"},
-    
-    # === الثيمات الجديدة ===
-    "modern_light": {"en": "Modern Light", "ar": "فاتح عصري"},
-    "professional_dark": {"en": "Professional Dark", "ar": "داكن احترافي"},
-    "warm_earth": {"en": "Warm Earth", "ar": "ألوان الأرض"},
-    "saudi": {"en": "Saudi", "ar": "سعودي"},
-    "soft": {"en": "Soft", "ar": "رقيق"},
-    
-    # === الثيمات القديمة (للتوافق) ===
-    "light": {"en": "Light", "ar": "فاتح"},
-    "dark": {"en": "Dark", "ar": "داكن"},
+        "values_linked_to_message": {
+            "en": "Values linked to this message",
+            "ar": "القيم المرتبطة بهذه الرسالة"
+        },
+        "select_from_linked_values": {
+            "en": "Select from linked values:",
+            "ar": "اختر من القيم المرتبطة:"
+        },
+        "no_linked_values": {
+            "en": "No linked values available.",
+            "ar": "لا توجد قيم مرتبطة."
+        },
+        "all_bank_values": {
+            "en": "All available values",
+            "ar": "كافة القيم المتاحة"
+        },
+        "select_from_all_values": {
+            "en": "Select from all values:",
+            "ar": "اختر من جميع القيم:"
+        },
+        "or_add_new_value": {
+            "en": "Or add a new value:",
+            "ar": "أو أضف قيمة جديدة:"
+        },
+        "add_value": {"en": "Add Value", "ar": "إضافة قيمة"},
+        "selected_values": {"en": "Selected Values", "ar": "القيم المختارة"},
+        "no_values_selected": {"en": "No values selected.", "ar": "لم يتم اختيار أي قيم."},
 
-    # === Dashboard Titles ===
-    "home_page_title": {"en": "Home Page", "ar": "الصفحة الرئيسية"},
-    "home_page_welcome": {"en": "Welcome to the Home page!", "ar": "مرحبًا بك في الصفحة الرئيسية!"},
-    "admin_dashboard_title": {"en": "Admin Dashboard", "ar": "لوحة تحكم المسؤول"},
-    "admin_dashboard_welcome": {"en": "Welcome, Admin!", "ar": "مرحبًا، أيها المسؤول!"},
-    "editor_dashboard_title": {"en": "Editor Dashboard", "ar": "لوحة تحكم المحرر"},
-    "editor_dashboard_welcome": {"en": "Welcome, Editor!", "ar": "مرحبًا، أيها المحرر!"},
-    "viewer_dashboard_title": {"en": "Viewer Dashboard", "ar": "لوحة تحكم المشاهد"},
-    "viewer_dashboard_welcome": {"en": "Welcome, Viewer!", "ar": "مرحبًا، أيها المشاهد!"},
-
-    # === Strategy Management ===
-    "strategy_management": {"en": "Strategy Management", "ar": "إدارة الاستراتيجيات"},
-    "select_vision": {"en": "Select Vision", "ar": "اختر رؤية"},
-    "select_message": {"en": "Select Message", "ar": "اختر رسالة"},
-    "strategic_objectives": {"en": "Strategic Objectives", "ar": "الأهداف الاستراتيجية"},
-    "strategic_values": {"en": "Strategic Values", "ar": "القيم الاستراتيجية"},
-    "strategy_name": {"en": "Strategy Name", "ar": "اسم الاستراتيجية"},
-    "strategy_description": {"en": "Description (Optional)", "ar": "الوصف (اختياري)"},
-    "save_strategy": {"en": "Save Strategy", "ar": "حفظ الاستراتيجية"},
-    "saved_strategies": {"en": "Saved Strategies", "ar": "الاستراتيجيات المحفوظة"},
-    "no_saved_strategies": {"en": "No saved strategies yet.", "ar": "لا توجد استراتيجيات محفوظة بعد."},
-    
-    # === Strategy Builder - Extended ===
-    "create_new_strategy": {"en": "Create New Strategy", "ar": "إنشاء استراتيجية جديدة"},
-    "preview_and_save": {"en": "Preview & Save", "ar": "معاينة وحفظ"},
-    "edit_or_create_vision": {"en": "Edit or create vision:", "ar": "عدّل أو أنشئ رؤية:"},
-    "edit_or_create_message": {"en": "Edit or create message:", "ar": "عدّل أو أنشئ رسالة:"},
-    "or_add_new_objective": {"en": "Add new objective", "ar": "أضف هدفًا جديدًا"},
-    "or_add_new_value": {"en": "Add new value", "ar": "أضف قيمة جديدة"},
-    "add_objective": {"en": "Add Objective", "ar": "إضافة هدف"},
-    "add_value": {"en": "Add Value", "ar": "إضافة قيمة"},
-    "back": {"en": "Back", "ar": "السابق"},
-    "save_and_continue": {"en": "Save & Continue", "ar": "حفظ والمتابعة"},
-    "strategy_name_required": {"en": "Strategy name is required", "ar": "اسم الاستراتيجية مطلوب"},
-    "strategy_saved_success": {"en": "Strategy saved successfully!", "ar": "تم حفظ الاستراتيجية بنجاح!"},
-    "export_to_word": {"en": "Export to Word", "ar": "تصدير إلى Word"},
-    "export_to_pdf": {"en": "Export to PDF", "ar": "تصدير إلى PDF"},
-    "download_word_file": {"en": "Download Word File", "ar": "تنزيل ملف Word"},
-    "use_browser_print_for_pdf": {
-        "en": "Use your browser's Print → Save as PDF to export this strategy.",
-        "ar": "استخدم طباعة المتصفح → حفظ كـ PDF لتصدير هذه الاستراتيجية."
-    },
-    "edit": {"en": "Edit", "ar": "تعديل"},
-    "delete": {"en": "Delete", "ar": "حذف"},
-    "view": {"en": "View", "ar": "عرض"},
-    "error_deleting_strategy": {"en": "Error deleting strategy.", "ar": "خطأ أثناء حذف الاستراتيجية."},
-    "strategy_deleted_success": {"en": "Strategy deleted successfully.", "ar": "تم حذف الاستراتيجية بنجاح."},
-    "please_select_vision_first": {"en": "Please select a vision first.", "ar": "يرجى اختيار رؤية أولاً."},
-    "back_to_strategy_list": {"en": "Back to Strategy List", "ar": "العودة إلى قائمة الاستراتيجيات"},
-    "vision_cannot_be_empty": {"en": "Vision cannot be empty.", "ar": "لا يمكن أن تكون الرؤية فارغة."},
-    "message_cannot_be_empty": {"en": "Message cannot be empty.", "ar": "لا يمكن أن تكون الرسالة فارغة."},
-    
-    # === Strategy Builder - Dialogs ===
-    "browse_visions": {"en": "Browse Visions", "ar": "استعراض الرؤى"},
-    "browse_messages": {"en": "Browse Messages", "ar": "استعراض الرسائل"},
-    "select_vision_from_list": {"en": "Select from available visions", "ar": "اختر من الرؤى المتاحة"},
-    "select_message_from_list": {"en": "Select from available messages", "ar": "اختر من الرسائل المتاحة"},
-    "confirm_selection": {"en": "Confirm Selection", "ar": "تأكيد الاختيار"},
-    "no_visions_available": {"en": "No visions available.", "ar": "لا توجد رؤى متاحة."},
-    "no_messages_available": {"en": "No messages available for this vision.", "ar": "لا توجد رسائل متاحة لهذه الرؤية."},
-    "update_from_list": {"en": "Update from list", "ar": "تحديث من القائمة"},
-    "select_vision_from_list": {"en": "Select a vision from the list", "ar": "اختر رؤية من القائمة"},
-    # === Strategy Builder - Objectives ===
-    "objectives_linked_to_message": {"en": "Objectives linked to the message", "ar": "الأهداف المرتبطة بالرسالة"},
-    "all_bank_objectives": {"en": "All objectives from the bank", "ar": "جميع أهداف البنك"},
-    "select_from_linked_objectives": {"en": "Select from linked objectives", "ar": "اختر من الأهداف المرتبطة"},
-    "select_from_all_objectives": {"en": "Select from all objectives", "ar": "اختر من جميع الأهداف"},
-    "no_linked_objectives": {"en": "No objectives linked to this message.", "ar": "لا توجد أهداف مرتبطة بهذه الرسالة."},
-    "selected_objectives": {"en": "Selected Objectives", "ar": "الأهداف المختارة"},
-    "no_objectives_selected": {"en": "No objectives selected yet.", "ar": "لم يتم اختيار أي أهداف بعد."},
-    "select_strategic_values": {"en": "Select strategic values", "ar": "اختر القيم الاستراتيجية"},
-
-    # === Strategy Builder - Values ===
-    "values_linked_to_message": {"en": "Values linked to the message", "ar": "القيم المرتبطة بالرسالة"},
-    "all_bank_values": {"en": "All values from the bank", "ar": "جميع القيم من البنك"},
-    "select_from_linked_values": {"en": "Select from linked values", "ar": "اختر من القيم المرتبطة"},
-    "select_from_all_values": {"en": "Select from all values", "ar": "اختر من جميع القيم"},
-    "no_linked_values": {"en": "No values linked to this message.", "ar": "لا توجد قيم مرتبطة بهذه الرسالة."},
-    "selected_values": {"en": "Selected Values", "ar": "القيم المختارة"},
-    "no_values_selected": {"en": "No values selected yet.", "ar": "لم يتم اختيار أي قيم بعد."},
-    
-    # === Logo Management ===
-    "upload_logo": {"en": "Upload Logo", "ar": "رفع الشعار"},
-    "change_logo": {"en": "Change Logo", "ar": "تغيير الشعار"},
-    "remove_logo": {"en": "Remove Logo", "ar": "إزالة الشعار"},
-    "logo_uploaded_success": {"en": "Logo uploaded successfully!", "ar": "تم رفع الشعار بنجاح!"},
-    "logo_removed_success": {"en": "Logo removed successfully!", "ar": "تم إزالة الشعار بنجاح!"},
-    "logo_upload_error": {"en": "Error uploading logo", "ar": "خطأ في رفع الشعار"},
-    "logo_size_exceeded": {"en": "Logo size exceeds 5MB limit", "ar": "حجم الشعار يتجاوز الحد المسموح 5MB"},
-    "invalid_logo_format": {"en": "Invalid logo format. Allowed: PNG, JPG, JPEG", "ar": "صيغة الشعار غير صالحة. المسموح: PNG, JPG, JPEG"},
-    "current_logo": {"en": "Current Logo", "ar": "الشعار الحالي"},
-    "no_logo_uploaded": {"en": "No logo uploaded", "ar": "لا يوجد شعار مرفوع"},
-    "logo_will_appear_in_exports": {"en": "Logo will appear in strategy details and exports", "ar": "سيظهر الشعار في تفاصيل الاستراتيجية وعمليات التصدير"},
-
-    # === Auth Error Messages ===
-    "missing_credentials": {"en": "Missing credentials", "ar": "بيانات الاعتماد مفقودة"},
-    "user_not_found": {"en": "User not found", "ar": "المستخدم غير موجود"},
-    "invalid_password": {"en": "Invalid password", "ar": "كلمة المرور غير صحيحة"},
-    "username_password_required": {"en": "Username and password are required", "ar": "اسم المستخدم وكلمة المرور مطلوبان"},
-    "username_exists": {"en": "Username already exists", "ar": "اسم المستخدم موجود مسبقًا"},
-    "unknown_error": {"en": "An unknown error occurred", "ar": "حدث خطأ غير معروف"},
-    "ok": {"en": "OK", "ar": "تم"},
-
-    # === Generic ===
-    "yes": {"en": "Yes", "ar": "نعم"},
-    "no": {"en": "No", "ar": "لا"},
-    "error": {"en": "Error", "ar": "خطأ"},
-    "success": {"en": "Success", "ar": "نجاح"},
-    "are_you_sure": {"en": "Are you sure?", "ar": "هل أنت متأكد؟"},
-    "save_changes": {"en": "Save Changes", "ar": "حفظ التغييرات"},
-    "loading": {"en": "Loading...", "ar": "جاري التحميل..."},
-    "no_data": {"en": "No data available", "ar": "لا توجد بيانات متاحة"},
-
+        "preview_and_save": {"en": "Preview and Save", "ar": "المعاينة والحفظ"},
+        "strategy_name": {"en": "Strategy Name", "ar": "اسم الاستراتيجية"},
+        "upload_logo": {"en": "Upload Logo", "ar": "تحميل الشعار"},
+        "current_logo": {"en": "Current Logo", "ar": "الشعار الحالي"},
+        "remove_logo": {"en": "Remove Logo", "ar": "إزالة الشعار"},
+        "logo_removed_success": {"en": "Logo removed successfully.", "ar": "تمت إزالة الشعار بنجاح."},
+        "no_logo_uploaded": {"en": "No logo uploaded yet.", "ar": "لم يتم تحميل شعار بعد."},
+        "logo_upload_help": {
+            "en": "Upload a logo (PNG, JPG). Recommended size under 2MB.",
+            "ar": "قم بتحميل شعار (PNG أو JPG). يُفضل أن يكون الحجم أقل من 2 ميغابايت."
+        },
+        "save_strategy": {"en": "Save Strategy", "ar": "حفظ الاستراتيجية"},
+        "strategy_name_required": {"en": "Strategy name is required.", "ar": "اسم الاستراتيجية مطلوب."},
+        "strategy_saved_success": {"en": "Strategy saved successfully!", "ar": "تم حفظ الاستراتيجية بنجاح!"},
+        # ────────────── إضافات لتصحيح الترجمة في التصدير ──────────────
+        "strategy_export_pdf_success": {
+            "en": "✅ PDF file created successfully!",
+            "ar": "✅ تم إنشاء ملف PDF بنجاح!"
+        },
+        "strategy_export_pdf_failed": {
+            "en": "❌ Failed to create PDF file.",
+            "ar": "❌ فشل إنشاء ملف PDF."
+        },
+        "strategy_export_word_success": {
+            "en": "✅ Word file created successfully!",
+            "ar": "✅ تم إنشاء ملف Word بنجاح!"
+        },
+        "strategy_export_word_failed": {
+            "en": "❌ Failed to create Word file.",
+            "ar": "❌ فشل إنشاء ملف Word."
+        },
+        "enter_new_value": {
+            "en": "Enter new value:",
+            "ar": "أدخل قيمة جديدة:"
+        },
+        "enter_new_objective": {
+            "en": "Enter new objective:",
+            "ar": "أدخل هدفًا جديدًا:"
+        }
 }
 
 def get_text(key: str) -> str:
