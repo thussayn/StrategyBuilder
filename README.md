@@ -28,8 +28,34 @@ StrategyBuilder/
 │   ├── theme.py          # إعدادات السمة والتصميم
 │   ├── file_utils.py     # لإدارة ملفات اللوجوهات
 │   ├── __init__.py       # ملف لتحديد المجلد كمكتبة
-│   └── __pycache__/      # ملفات بايثون المترجمة
-│
+│   ├── __pycache__/      # ملفات بايثون المترجمة
+│   └──  strategy/
+|      ├── builder/
+|      │   └── README.txt      ← يوضح أن ملفات البناء الحالية في features/strategy_ui
+|      ├── org_structure/
+|      │   ├── ui.py                          ← واجهة إدارة الهيكل التنظيمي
+|      │   ├── models.py                      ← CRUD لجداول الهيكل التنظيمي
+|      │   └── helpers.py                     ← دوال مساعدة لعرض الشجرة
+|      ├── operating_model/
+|      │   ├── ui.py                          ← واجهة إدارة النموذج التشغيلي
+|      │   ├── models.py                      ← CRUD لجداول الأنشطة والعمليات
+|      │   └── helpers.py                     ← دوال تنظيم الأنشطة وربطها بالأهداف
+|      ├── roles_responsibilities/
+|      │   ├── ui.py                          ← واجهة الأدوار والمسؤوليات
+|      │   ├── models.py                      ← CRUD لجداول roles/responsibilities
+|      │   └── helpers.py                     ← دوال إنشاء مصفوفة الصلاحيات (RACI)
+|      ├── okrs/
+|      │   ├── ui.py                          ← واجهة إدارة الأهداف والنتائج الرئيسية
+|      │   ├── models.py                      ← CRUD لجداول okrs/key_results
+|      │   └── helpers.py                     ← دوال حساب نسب التقدم
+|      ├── policies/
+|      │   ├── ui.py                          ← واجهة إدارة السياسات والإجراءات
+|      │   ├── models.py                      ← CRUD لجداول policies/procedures
+|      │   └── helpers.py                     ← دوال رفع وربط المستندات
+|      └── monitoring/
+|          ├── ui.py                          ← واجهة المتابعة والتقييم
+|          ├── models.py                      ← CRUD لجداول monitoring/performance_reports
+|          └── helpers.py                     ← دوال حساب مؤشرات الأداء وإظهار التنبيهات
 ├── data                  # ملفات تتعلق بالبيانات والنماذج
 │   ├── db.py             # معالجة قاعدة البيانات
 │   ├── models.py         # تعريف النماذج

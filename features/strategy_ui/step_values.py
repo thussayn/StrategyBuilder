@@ -30,7 +30,9 @@ def render_step_values(username, data):
             get_text("select_from_linked_values"),
             options=linked_values,
             default=data["selected_linked_values"],
-            key="linked_values_select"
+            key="linked_values_select",
+            placeholder=get_text("choose_values_placeholder")
+
         )
 
         if selected_from_linked != data["selected_linked_values"]:
@@ -51,7 +53,8 @@ def render_step_values(username, data):
         get_text("select_from_all_values"),
         options=available_bank_values,
         default=data["selected_bank_values"],
-        key="all_values_select"
+        key="all_values_select",
+        placeholder=get_text("choose_values_placeholder")
     )
 
     if selected_from_all != data["selected_bank_values"]:

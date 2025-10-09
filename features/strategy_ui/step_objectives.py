@@ -29,7 +29,8 @@ def render_step_objectives(username, data):
             get_text("select_from_linked_objectives"),
             options=linked_objectives,
             default=data["selected_linked_objectives"],
-            key="linked_objectives_select"
+            key="linked_objectives_select",
+            placeholder=get_text("choose_objectives_placeholder")
         )
 
         if selected_from_linked != data["selected_linked_objectives"]:
@@ -50,7 +51,8 @@ def render_step_objectives(username, data):
         get_text("select_from_all_objectives"),
         options=available_bank_objectives,
         default=data["selected_bank_objectives"],
-        key="all_objectives_select"
+        key="all_objectives_select",
+        placeholder=get_text("choose_objectives_placeholder")
     )
 
     if selected_from_all != data["selected_bank_objectives"]:

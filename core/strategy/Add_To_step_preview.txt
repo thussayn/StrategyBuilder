@@ -1,0 +1,35 @@
+# لإضافة التبويبات الخاصة بالمزايا الجديدة داخل step_preview.py:
+# ضع هذا الكود في نهاية الملف بعد التبويبات الحالية:
+
+tabs = st.tabs([
+    get_text('الهيكل التنظيمي'),
+    get_text('النموذج التشغيلي'),
+    get_text('الأدوار والمسؤوليات'),
+    get_text('الأهداف والنتائج الرئيسية'),
+    get_text('السياسات والإجراءات'),
+    get_text('المتابعة والتقييم')
+])
+
+with tabs[0]:
+    from core.strategy.org_structure.ui import render as render_org_structure
+    render_org_structure(strategy_id)
+
+with tabs[1]:
+    from core.strategy.operating_model.ui import render as render_operating_model
+    render_operating_model(strategy_id)
+
+with tabs[2]:
+    from core.strategy.roles_responsibilities.ui import render as render_roles
+    render_roles(strategy_id)
+
+with tabs[3]:
+    from core.strategy.okrs.ui import render as render_okrs
+    render_okrs(strategy_id)
+
+with tabs[4]:
+    from core.strategy.policies.ui import render as render_policies
+    render_policies(strategy_id)
+
+with tabs[5]:
+    from core.strategy.monitoring.ui import render as render_monitoring
+    render_monitoring(strategy_id)

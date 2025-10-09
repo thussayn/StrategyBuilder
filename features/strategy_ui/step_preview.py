@@ -190,3 +190,51 @@ def render_step_preview(username, data):
                 "strategic_values": data["strategic_values"],
                 "logo_path": preview_logo_path
             })
+    # --- تبويب المزايا الجديدة: الصفحات الإضافية ---
+
+    st.markdown("---")
+
+    # 🔹 تبويبات المزايا الإضافية (بناءً على الترجمة في translations.py)
+    tabs_labels = [
+        get_text("org_structure_title"),
+        get_text("operating_model_title"),
+        get_text("roles_responsibilities_title"),
+        get_text("okrs_title"),
+        get_text("policies_title"),
+        get_text("monitoring_title"),
+    ]
+
+    # 🔸 تحديد strategy_id من الجلسة أو البيانات
+    _strategy_id = (
+        (st.session_state.get("current_editing_id"))
+        or (st.session_state.get("editing_strategy_id"))
+        or ((st.session_state.get("view_strategy") or {}).get("id") if st.session_state.get("view_strategy") else None)
+        or (data.get("id") if isinstance(data, dict) else None)
+    )
+
+    # 🧩 إنشاء التبويبات
+    tab_org, tab_operating, tab_roles, tab_okrs, tab_policies, tab_monitoring = st.tabs(tabs_labels)
+
+    with tab_org:
+        from core.strategy.org_structure.ui import render as render_org_structure
+        render_org_structure(_strategy_id)
+
+    with tab_operating:
+        from core.strategy.operating_model.ui import render as render_operating_model
+        render_operating_model(_strategy_id)
+
+    with tab_roles:
+        from core.strategy.roles_responsibilities.ui import render as render_roles_responsibilities
+        render_roles_responsibilities(_strategy_id)
+
+    with tab_okrs:
+        from core.strategy.okrs.ui import render as render_okrs
+        render_okrs(_strategy_id)
+
+    with tab_policies:
+        from core.strategy.policies.ui import render as render_policies
+        render_policies(_strategy_id)
+
+    with tab_monitoring:
+        from core.strategy.monitoring.ui import render as render_monitoring
+        render_monitoring(_strategy_id)
