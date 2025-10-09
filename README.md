@@ -18,11 +18,16 @@ StrategyBuilder/
 │
 ├── core                  # الملفات الأساسية في المشروع
 │   ├── i18n.py           # ملفات الترجمات (i18n)
+│   ├── i18n
+│   |  ├──  __init__.py          ← يصدّر نفس الدوال القديمة (للتوافق)
+│   |  ├──  languages.py         ← يحتوي تعريف LANGS
+│   |  ├──  translations.py      ← يحتوي على القاموس الكبير _DEF_TEXTS
+│   |  └──  functions.py         ← يحتوي على get_text() و init_language()
 │   ├── layout.py         # تصميم الواجهة
 │   ├── security.py       # معالجة الأمان
 │   ├── theme.py          # إعدادات السمة والتصميم
 │   ├── file_utils.py     # لإدارة ملفات اللوجوهات
-│   └── __init__.py       # ملف لتحديد المجلد كمكتبة
+│   ├── __init__.py       # ملف لتحديد المجلد كمكتبة
 │   └── __pycache__/      # ملفات بايثون المترجمة
 │
 ├── data                  # ملفات تتعلق بالبيانات والنماذج
@@ -43,7 +48,16 @@ StrategyBuilder/
 │   ├── strategy_management.py # صفحة إدارة الاستراتيجيات
 │   ├── strategy_export.py - وظائف التصدير (Word, PDF)
 │   ├── strategy_dialogs.py - الـ Dialogs لاختيار الرؤية والرسالة
-│   ├── strategy_ui.py - مكونات واجهة المستخدم
+│   ├── strategy_ui.py - مكونات واجهة المستخدم غلاف متوافق للخلفية
+│   ├── strategy_ui/
+│   |  ├── __init__.py                  ← يصدّر كل الدوال كما كانت
+│   |  ├── helpers.py                   ← الدوال المساعدة (_get_lang, _is_rtl, _card, ...)
+│   |  ├── strategy_list.py             ← render_strategy_list
+│   |  ├── step_vision.py               ← render_step_vision
+│   |  ├── step_message.py              ← render_step_message
+│   |  ├── step_objectives.py           ← render_step_objectives
+│   |  ├── step_values.py               ← render_step_values
+│   |  └── step_preview.py              ← render_step_preview
 │   ├── strategy_crud.py - عمليات CRUD الأساسية
 │   ├── strategy_operations.py - العمليات والمنطق
 │   ├── strategy_management.py - الملف الرئيسي (مخفض)
