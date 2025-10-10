@@ -1,5 +1,44 @@
-streamlit>=1.30.0
-pandas>=2.0.0
-openpyxl>=3.1.0
+# =============================
+# Unified Strategy Management App - Requirements
+# =============================
+
+# واجهة المستخدم
+streamlit>=1.37.0
 streamlit-cookies-manager>=0.1.0
-python-docx>=0.8.11
+streamlit-agraph>=0.0.45   # لعرض شجرة الهيكل التنظيمي (Org Chart)
+
+# قواعد البيانات
+# sqlite3 مدمجة مع بايثون، لا تحتاج تثبيت
+sqlalchemy>=2.0.0
+
+# التعامل مع البيانات والجداول
+pandas>=2.2.0
+openpyxl>=3.1.0
+
+# الصور والملفات
+Pillow>=10.0.0
+
+# التصدير (Word / PDF)
+python-docx>=1.1.0
+reportlab>=4.2.0
+pypandoc>=1.13  # اختياري لتحويل التنسيقات
+
+# دعم العربية في PDF
+arabic_reshaper>=3.0.0
+python-bidi>=0.4.2
+
+# التشفير والأمان
+bcrypt>=4.1.0
+itsdangerous>=2.2.0
+
+# البيئة والإعدادات
+python-dotenv>=1.0.1
+
+# أدوات مساعدة
+cachetools>=5.3.2
+
+# =============================
+# إضافات مستقبلية (اختيارية)
+# =============================
+babel>=2.15.0        # لو أضفت إدارة ترجمات احترافية
+watchdog>=4.0.0      # للمراقبة التلقائية أثناء التطوير
