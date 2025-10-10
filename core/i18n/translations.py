@@ -508,5 +508,116 @@ _DEF_TEXTS = {'about_content': {'ar': 'هذه هي صفحة حول التطبي�
         "enter_new_objective": {
             "en": "Enter new objective:",
             "ar": "أدخل هدفًا جديدًا:"
-        }
+        },
+            "org_structure_title": {
+        "ar": "الهيكل التنظيمي",
+        "en": "Organizational Structure",
+        },
+        "org_structure_desc": {
+            "ar": "هذه الصفحة مخصّصة لبناء وعرض الهيكل التنظيمي المرتبط بهذه الاستراتيجية.",
+            "en": "This page is for building and viewing the organizational structure linked to this strategy.",
+        },
+        "org_structure_dev_notice": {
+            "ar": "هذه واجهة أولية — سنضيف لاحقًا إنشاء الإدارات/الأقسام وعرض شجرة الهيكل.",
+            "en": "This is an initial stub — we’ll add departments and the org chart later.",
+        },
+        "current_strategy_id": {
+            "ar": "معرّف الاستراتيجية:",
+            "en": "Strategy ID:",
+        },
+        "enter_vision_here": {
+        "ar": "أدخل رؤيتك هنا",
+        "en": "Enter your vision here"
+        },
+        "enter_message_here": {
+        "ar": "أدخل رسالتك هنا",
+        "en": "Enter your mission here"
+        },
+        "choose_objectives_placeholder": {
+            "ar": "اختر الأهداف من القائمة",
+            "en": "Choose objectives from the list"
+        },
+        "choose_values_placeholder": {
+            "ar": "اختر القيم من القائمة",
+            "en": "Choose values from the list"
+        },
+        # 🧭 إضافات التبويبات الجديدة في step_preview.py
+        "org_structure_title": {
+            "ar": "الهيكل التنظيمي",
+            "en": "Organizational Structure",
+        },
+        "org_structure_desc": {
+            "ar": "هذه الصفحة مخصّصة لبناء وعرض الهيكل التنظيمي المرتبط بهذه الاستراتيجية.",
+            "en": "This page is for building and viewing the organizational structure linked to this strategy.",
+        },
+        "org_structure_dev_notice": {
+            "ar": "هذه واجهة أولية — سيتم لاحقًا إضافة إنشاء الإدارات والأقسام وعرض شجرة الهيكل.",
+            "en": "Initial stub — departments and the org chart will be added later.",
+        },
+
+        "operating_model_title": {
+            "ar": "النموذج التشغيلي",
+            "en": "Operating Model",
+        },
+        "operating_model_desc": {
+            "ar": "هذه الصفحة مخصّصة لبناء وتحديث النموذج التشغيلي الخاص بهذه الاستراتيجية.",
+            "en": "This page is for building and updating the operating model linked to this strategy.",
+        },
+        "operating_model_dev_notice": {
+            "ar": "هذه واجهة أولية — سيتم لاحقًا إضافة تحديد العمليات وربطها بالأهداف.",
+            "en": "Initial stub — operations and process mapping will be added later.",
+        },
+
+        "roles_responsibilities_title": {
+            "ar": "الأدوار والمسؤوليات",
+            "en": "Roles and Responsibilities",
+        },
+        "roles_responsibilities_desc": {
+            "ar": "هذه الصفحة لإدارة الأدوار والمسؤوليات داخل الإدارات والأقسام المرتبطة بالاستراتيجية.",
+            "en": "This page is for managing roles and responsibilities within strategy-related departments.",
+        },
+        "roles_responsibilities_dev_notice": {
+            "ar": "واجهة أولية — قريبًا سيتم بناء مصفوفة الصلاحيات (RACI) وربطها بالمستخدمين.",
+            "en": "Initial stub — the RACI matrix and role assignments will be added soon.",
+        },
+
+        "okrs_title": {
+            "ar": "الأهداف والنتائج الرئيسية (OKRs)",
+            "en": "Objectives and Key Results (OKRs)",
+        },
+        "okrs_desc": {
+            "ar": "هذه الصفحة مخصّصة لإدارة الأهداف الرئيسية وربطها بنتائج قابلة للقياس ضمن هذه الاستراتيجية.",
+            "en": "This page is for managing objectives and measurable key results for this strategy.",
+        },
+        "okrs_dev_notice": {
+            "ar": "واجهة أولية — سيتم لاحقًا إضافة أدوات تحديد الأهداف ومتابعة الأداء.",
+            "en": "Initial stub — OKR definition and tracking tools will be added later.",
+        },
+
+        "policies_title": {
+            "ar": "السياسات والإجراءات",
+            "en": "Policies and Procedures",
+        },
+        "policies_desc": {
+            "ar": "هذه الصفحة لإدارة السياسات والإجراءات المرتبطة بتنفيذ هذه الاستراتيجية.",
+            "en": "This page is for managing policies and procedures related to this strategy.",
+        },
+        "policies_dev_notice": {
+            "ar": "واجهة أولية — قريبًا سيتم إضافة رفع وربط المستندات الخاصة بالسياسات والإجراءات.",
+            "en": "Initial stub — policy document management will be added later.",
+        },
+
+        "monitoring_title": {
+            "ar": "المتابعة والتقييم",
+            "en": "Monitoring and Evaluation",
+        },
+        "monitoring_desc": {
+            "ar": "هذه الصفحة مخصّصة لعرض مؤشرات الأداء ومتابعة تنفيذ الأهداف الاستراتيجية.",
+            "en": "This page is for monitoring performance indicators and strategy progress.",
+        },
+        "monitoring_dev_notice": {
+            "ar": "واجهة أولية — لاحقًا سيتم عرض مؤشرات الأداء والتنبيهات بشكل تفاعلي.",
+            "en": "Initial stub — performance KPIs and alerts will be added later.",
+        },
+
 }
