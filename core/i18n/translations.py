@@ -619,5 +619,172 @@ _DEF_TEXTS = {'about_content': {'ar': 'هذه هي صفحة حول التطبي�
             "ar": "واجهة أولية — لاحقًا سيتم عرض مؤشرات الأداء والتنبيهات بشكل تفاعلي.",
             "en": "Initial stub — performance KPIs and alerts will be added later.",
         },
+        # ============================================================
+        # 🏛️ إضافات ترجمة صفحة إدارة الهيكل التنظيمي (Org Structure)
+        # ============================================================
+
+        "org_structure_title": {
+            "ar": "الهيكل التنظيمي",
+            "en": "Organizational Structure"
+        },
+        "org_structure_desc": {
+            "ar": "هذه الصفحة مخصّصة لبناء وعرض الهيكل التنظيمي المرتبط بهذه الاستراتيجية.",
+            "en": "This page is for building and viewing the organizational structure linked to this strategy."
+        },
+        "org_structure_dev_notice": {
+            "ar": "واجهة أولية — سيتم لاحقًا إضافة إنشاء الإدارات وعرض شجرة الهيكل بشكل متقدم.",
+            "en": "Initial stub — departments and the organizational chart will be enhanced later."
+        },
+        "add_new_unit": {
+            "ar": "➕ إضافة إدارة / قسم جديد",
+            "en": "➕ Add New Unit"
+        },
+        "unit_name": {
+            "ar": "اسم الإدارة / القسم",
+            "en": "Unit Name"
+        },
+        "parent_unit": {
+            "ar": "الإدارة الأم (اختياري)",
+            "en": "Parent Unit (Optional)"
+        },
+        "save_unit": {
+            "ar": "حفظ",
+            "en": "Save"
+        },
+        "unit_name_required": {
+            "ar": "اسم الإدارة / القسم مطلوب",
+            "en": "Unit name is required"
+        },
+        "unit_added": {
+            "ar": "تمت الإضافة بنجاح",
+            "en": "Unit added successfully"
+        },
+        "org_chart_title": {
+            "ar": "شجرة الهيكل التنظيمي",
+            "en": "Organizational Chart"
+        },
+        "no_units_yet": {
+            "ar": "لم يتم إضافة أي إدارات بعد.",
+            "en": "No units added yet."
+        },
+        "current_strategy_id": {
+            "ar": "معرّف الاستراتيجية:",
+            "en": "Strategy ID:"
+        },
+        "prompt_edit_msg": {
+            "ar": "أدخل الاسم الجديد للإدارة:",
+            "en": "Enter the new name for the unit:"
+        },
+        "add_unit": {
+            "ar": "أدخل اسم القسم الجديد:",
+            "en": "Enter the name of the new unit:"
+        },
+        "confirm_delete_msg": {
+            "ar": "تأكيد حذف الإدارة:",
+            "en": "Confirm delete unit:"
+        },
+        "confirm_move_msg": {
+            "ar": "نقل الإدارة إلى:",
+            "en": "Move unit to:"
+        },
+        "org_header_default": {
+            "ar": "عدد الإدارات: ",
+            "en": "Units count: "
+        },
+        "org_header_action": {
+            "ar": "جاهز",
+            "en": "Ready"
+        },
+        "added_action": {
+            "ar": "تمت إضافة إدارة جديدة",
+            "en": "New unit added"
+        },
+        "edited_action": {
+            "ar": "تم تعديل الإدارة",
+            "en": "Unit updated"
+        },
+        "deleted_action": {
+            "ar": "تم حذف الإدارة",
+            "en": "Unit deleted"
+        },
+        "moved_action": {
+            "ar": "تم نقل الإدارة",
+            "en": "Unit moved"
+        },
+        "total_units": {
+            "ar": "عدد الإدارات",
+            "en": "Units count"
+        },
+        "ready_state": {
+            "ar": "جاهز",
+            "en": "Ready"
+        },
+    "org_structure_title": {
+        "ar": "الهيكل التنظيمي",
+        "en": "Organizational Structure"
+    },
+    "no_units_yet": {
+        "ar": "لم يتم إضافة أي إدارات بعد.",
+        "en": "No units added yet."
+    },
+    "edit": {"ar": "تعديل", "en": "Edit"},
+    "delete": {"ar": "حذف", "en": "Delete"},
+    "add_new_unit": {"ar": "إضافة قسم فرعي", "en": "Add Sub-Unit"},
+    "are_you_sure": {"ar": "هل أنت متأكد؟", "en": "Are you sure?"},
+    "prompt_edit_msg": {"ar": "أدخل الاسم الجديد للإدارة:", "en": "Enter new name:"},
+    "add_unit": {"ar": "أدخل اسم القسم الجديد:", "en": "Enter new unit name:"},
+    "confirm_delete_msg": {"ar": "تأكيد حذف الإدارة:", "en": "Confirm delete:"},
+    "confirm_move_msg": {"ar": "نقل الإدارة إلى:", "en": "Move unit to:"},
+    "added_action": {"ar": "تمت إضافة إدارة جديدة", "en": "New unit added"},
+    "edited_action": {"ar": "تم تعديل الإدارة", "en": "Unit updated"},
+    "deleted_action": {"ar": "تم حذف الإدارة", "en": "Unit deleted"},
+    "moved_action": {"ar": "تم نقل الإدارة", "en": "Unit moved"},
+    "total_units": {"ar": "عدد الإدارات", "en": "Units count"},
+    "ready_state": {"ar": "جاهز", "en": "Ready"},
+
+    "org_structure_title": {"ar": "الهيكل التنظيمي", "en": "Organizational Structure"},
+    "theme_blue": {"ar": "💙 أزرق احترافي", "en": "💙 Professional Blue"},
+    "theme_green": {"ar": "🌿 أخضر هادئ", "en": "🌿 Calm Green"},
+    "theme_dark": {"ar": "🌙 داكن", "en": "🌙 Dark"},
+    "theme_light": {"ar": "☀️ فاتح", "en": "☀️ Light"},
+    "choose_display_theme": {"ar": "🎨 اختر سمة العرض", "en": "🎨 Choose display theme"},
+    "interactive_view": {"ar": "العرض التفاعلي", "en": "Interactive View"},
+    "no_departments_yet": {"ar": "لا توجد إدارات بعد. يمكنك إضافة أول إدارة الآن 👇", "en": "No departments yet. You can add the first one below 👇"},
+    "manage_departments_sections": {"ar": "إدارة الإدارات والأقسام", "en": "Manage Departments and Sections"},
+    "add_tab": {"ar": "إضافة", "en": "Add"},
+    "edit_tab": {"ar": "تعديل", "en": "Edit"},
+    "delete_tab": {"ar": "حذف", "en": "Delete"},
+    "new_department_name": {"ar": "اسم الإدارة أو القسم الجديد", "en": "New Department or Section Name"},
+    "optional_parent_department": {"ar": "الإدارة الأم (اختياري)", "en": "Parent Department (Optional)"},
+    "none": {"ar": "بدون", "en": "None"},
+    "unknown": {"ar": "غير معروف", "en": "Unknown"},
+    "add_department": {"ar": "إضافة الإدارة", "en": "Add Department"},
+    "add_success": {"ar": "✅ تمت الإضافة بنجاح", "en": "✅ Added successfully"},
+    "enter_department_name_warning": {"ar": "⚠️ الرجاء إدخال اسم الإدارة.", "en": "⚠️ Please enter a department name."},
+    "no_departments_to_edit": {"ar": "لا توجد إدارات لتعديلها حاليًا.", "en": "No departments available for editing."},
+    "select_department_to_edit": {"ar": "اختر الإدارة للتعديل", "en": "Select a department to edit"},
+    "new_name": {"ar": "الاسم الجديد", "en": "New Name"},
+    "move_to_new_parent": {"ar": "نقل إلى إدارة أم جديدة", "en": "Move to a new parent department"},
+    "save_changes": {"ar": "💾 حفظ التعديلات", "en": "💾 Save Changes"},
+    "moved_to_new_parent": {"ar": "🚚 تم نقل الإدارة إلى إدارة أم جديدة.", "en": "🚚 Department moved to a new parent."},
+    "name_updated_successfully": {"ar": "✏️ تم تعديل الاسم بنجاح.", "en": "✏️ Name updated successfully."},
+    "no_major_changes": {"ar": "✅ لم يتم إجراء تغييرات كبيرة.", "en": "✅ No significant changes made."},
+    "no_departments_to_delete": {"ar": "لا توجد إدارات للحذف حاليًا.", "en": "No departments available for deletion."},
+    "select_department_to_delete": {"ar": "اختر الإدارة التي تريد حذفها", "en": "Select the department to delete"},
+    "confirm_delete": {"ar": "تأكيد الحذف", "en": "Confirm Delete"},
+    "cancel_confirmation": {"ar": "إلغاء التأكيد", "en": "Cancel Confirmation"},
+    "delete_department": {"ar": "حذف الإدارة", "en": "Delete Department"},
+    "department_deleted_successfully": {"ar": "تم حذف الإدارة بنجاح", "en": "Department deleted successfully"},
+    "please_confirm_before_delete": {"ar": "يرجى تأكيد الحذف قبل التنفيذ", "en": "Please confirm before deleting"},
+    "branches_count": {"ar": "عدد الفروع", "en": "Branches"},
+    "level": {"ar": "المستوى", "en": "Level"},
+    "org_chart_created": {"ar": "تم إنشاء ملف الهيكل التنظيمي", "en": "Organizational chart created"},
+
+    "view_only_mode_message": {"ar": "عرض فقط - لا يمكن تعديل أو حفظ هذه الاستراتيجية.", "en": "View only - This strategy cannot be edited or saved."},
+    "logo_uploaded_success": {"ar": "✅ تم تحميل الشعار بنجاح! انظر المعاينة على اليسار.", "en": "✅ Logo uploaded successfully! Check the preview on the left."},
+    "error_displaying_logo": {"ar": "خطأ في عرض الشعار", "en": "Error displaying logo"},
+    "logo_saved_at": {"ar": "الشعار محفوظ في", "en": "Logo saved at"},
+    "file_size": {"ar": "حجم الملف", "en": "File size"},
+    "logo_not_saved_at": {"ar": "الشعار لم يُحفظ في", "en": "Logo not saved at"},
 
 }
