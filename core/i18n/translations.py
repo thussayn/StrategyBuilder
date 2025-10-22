@@ -2,7 +2,7 @@
 # هذا الملف يحتوي على جميع النصوص الافتراضية للترجمة
 
 _DEF_TEXTS = {'about_content': {'ar': 'هذه هي صفحة حول التطبيق',
-                   'en': 'This is the About page of the application.'},
+    'en': 'This is the About page of the application.'},
         'about_title': {'ar': 'حول', 'en': 'About'},
         'add_objective': {'ar': 'إضافة هدف', 'en': 'Add Objective'},
         'add_value': {'ar': 'إضافة قيمة', 'en': 'Add Value'},
@@ -787,4 +787,60 @@ _DEF_TEXTS = {'about_content': {'ar': 'هذه هي صفحة حول التطبي�
     "file_size": {"ar": "حجم الملف", "en": "File size"},
     "logo_not_saved_at": {"ar": "الشعار لم يُحفظ في", "en": "Logo not saved at"},
 
+    'user_management': {'ar': 'إدارة المستخدمين', 'en': 'User Management'},
+    'create_new_user': {'ar': 'إنشاء مستخدم جديد', 'en': 'Create New User'},
+    'username': {'ar': 'اسم المستخدم', 'en': 'Username'},
+    'password': {'ar': 'كلمة المرور', 'en': 'Password'},
+    'role': {'ar': 'الدور', 'en': 'Role'},
+    'role_admin': {'ar': 'مسؤول', 'en': 'Admin'},
+    'role_editor': {'ar': 'محرر', 'en': 'Editor'},
+    'role_viewer': {'ar': 'مشاهد', 'en': 'Viewer'},
+    'create_user_button': {'ar': 'إنشاء مستخدم', 'en': 'Create User'},
+    'user_created_success': {'ar': 'تم إنشاء المستخدم بنجاح.', 'en': 'User created successfully.'},
+    'username_password_required': {'ar': 'يجب إدخال اسم المستخدم وكلمة المرور.', 'en': 'Username and password are required.'},
+    'create_user_error': {'ar': 'حدث خطأ أثناء إنشاء المستخدم.', 'en': 'There was an error creating the user.'},
+    'update_role_button': {'ar': 'تحديث الدور', 'en': 'Update Role'},
+    'delete_user_button': {'ar': 'حذف المستخدم', 'en': 'Delete User'},
+    'user_deleted_success': {'ar': 'تم حذف المستخدم بنجاح.', 'en': 'User deleted successfully.'},
+    'role_updated_success': {'ar': 'تم تحديث دور المستخدم بنجاح.', 'en': 'User role updated successfully.'},
+    "save_changes_button": {
+    "ar": "حفظ التعديلات",
+    "en": "Save Changes"
+    },
+    "user_updated_success": {
+    "ar": "تم تحديث المستخدم بنجاح!",
+    "en": "User updated successfully!"
+    },
+    "user_deleted_success": {
+    "ar": "تم حذف المستخدم بنجاح!",
+    "en": "User deleted successfully!"
+    },
+    "no_changes_detected": {
+    "ar": "لم يتم اكتشاف أي تغييرات.",
+    "en": "No changes detected."
+    },
+    "create_user_button": {
+    "ar": "إنشاء مستخدم",
+    "en": "Create User"
+    },
+    "delete_user_button": {
+    "ar": "حذف المستخدم",
+    "en": "Delete User"
+    },
+    "are_you_sure": {
+    "ar": "هل أنت متأكد؟",
+    "en": "Are you sure?"
+    },
+    "yes": {
+    "ar": "نعم",
+    "en": "Yes"
+    },
+    "no": {
+    "ar": "لا",
+    "en": "No"
+    },
+    "deletion_cancelled": {
+    "ar": "تم إلغاء الحذف.",
+    "en": "Deletion cancelled."
+    },
 }
