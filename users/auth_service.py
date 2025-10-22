@@ -1,3 +1,5 @@
+# users/auth_service.py
+
 import secrets
 import streamlit as st
 from data.db import get_conn
@@ -60,9 +62,8 @@ def get_current_user():
     return st.session_state.get(SESSION_KEY)
 
 def logout(cookies):
-
     print("🚀 بدء عملية الخروج...")
-    
+
     # مسح كل شيء
     st.query_params.clear()
     for key in list(st.session_state.keys()):
@@ -100,9 +101,20 @@ def create_user(username: str, password: str, role: str):
 def delete_user(username: str):
     conn = get_conn()
     cur = conn.cursor()
-    cur.execute("DELETE FROM users WHERE username=?", (username,))
-    cur.execute("DELETE FROM user_settings WHERE username=?", (username,))
-    conn.commit()
+    try:
+        # التحقق من وجود المستخدم أولاً
+        cur.execute("SELECT username FROM users WHERE username=?", (username,))
+        if not cur.fetchone():
+            return False, "User not found"
+        
+        # حذف المستخدم
+        cur.execute("DELETE FROM users WHERE username=?", (username,))
+        cur.execute("DELETE FROM user_settings WHERE username=?", (username,))
+        conn.commit()
+        return True, "User deleted successfully"
+    except Exception as e:
+        conn.rollback()
+        return False, f"Error deleting user: {str(e)}"
 
 def set_role(username: str, role: str):
     conn = get_conn()
@@ -133,6 +145,60 @@ def change_password_with_token(token: str, new_password: str) -> bool:
     conn.commit()
     return True
 
+def update_user(current_username, new_username, new_password, new_role):
+    try:
+        conn = get_conn()
+        cur = conn.cursor()
+        
+        # التحقق من وجود المستخدم
+        cur.execute("SELECT username FROM users WHERE username=?", (current_username,))
+        if not cur.fetchone():
+            return False, "User not found"
+        
+        # بناء استعلام التحديث بناءً على البيانات المتوفرة
+        update_fields = []
+        update_values = []
+        
+        if new_username and new_username != current_username:
+            # التحقق من عدم وجود اسم مستخدم مكرر
+            cur.execute("SELECT username FROM users WHERE username=?", (new_username,))
+            if cur.fetchone():
+                return False, "Username already exists"
+            update_fields.append("username = ?")
+            update_values.append(new_username)
+        
+        if new_password and new_password != "********" and new_password.strip():
+            update_fields.append("password_hash = ?")
+            update_values.append(hash_password(new_password))
+        
+        if new_role:
+            update_fields.append("role = ?")
+            update_values.append(new_role)
+        
+        # إذا لم يكن هناك تغييرات
+        if not update_fields:
+            return False, "No changes detected"
+        
+        # إضافة اسم المستخدم الحالي للشرط WHERE
+        update_values.append(current_username)
+        
+        # تنفيذ الاستعلام
+        query = f"UPDATE users SET {', '.join(update_fields)} WHERE username = ?"
+        cur.execute(query, update_values)
+        
+        # تحديث إعدادات المستخدم إذا تغير اسم المستخدم
+        if new_username and new_username != current_username:
+            cur.execute("UPDATE user_settings SET username = ? WHERE username = ?", 
+                       (new_username, current_username))
+        
+        conn.commit()
+        return True, "User updated successfully"
+        
+    except Exception as e:
+        if conn:
+            conn.rollback()
+        return False, f"Error updating user: {str(e)}"
+
 def update_user_prefs(username: str, preferred_lang=None, preferred_theme=None):
     conn = get_conn()
     cur = conn.cursor()
@@ -142,17 +208,8 @@ def update_user_prefs(username: str, preferred_lang=None, preferred_theme=None):
 
 def restore_session_from_cookie(cookies):
     """استعادة الجلسة من الكوكيز - معطل للمصادقة"""
-    # ❌ تعطيل استعادة الجلسة من الكوكيز
     return False
     
-    # الكود القديم محظور:
-    # if st.session_state.get("explicitly_logged_out"):
-    #     return False
-    # if SESSION_KEY in st.session_state:
-    #     return True
-    # username = cookies.get("auth_user")
-    # ... إلخ
-
 def restore_session_from_query_params():
     """استعادة الجلسة من query parameters"""
     if st.session_state.get("explicitly_logged_out"):
@@ -161,7 +218,6 @@ def restore_session_from_query_params():
     if SESSION_KEY in st.session_state:
         return True
         
-    # التحقق من وجود مصادقة في query params
     if st.query_params.get("auth") == "true" and st.query_params.get("user"):
         username = st.query_params["user"]
         
